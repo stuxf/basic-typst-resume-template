@@ -89,7 +89,7 @@ if [[ -n "$existing_tag" && "$existing_tag" != "$(git rev-parse HEAD)" ]]; then
   printf '%s already points to another commit; update the package version.\n' "$tag" >&2
   exit 1
 fi
-gh auth status
+gh auth status --active --hostname github.com
 git var GIT_AUTHOR_IDENT >/dev/null
 tt run --warnings promote --no-fail-fast
 ./scripts/check
@@ -98,7 +98,7 @@ temporary="$(mktemp -d)"
 trap 'rm -rf "$temporary"' EXIT
 pr_body > "$temporary/pr-body.md"
 ./scripts/package "$temporary/package"
-gh repo clone "$fork" "$temporary/registry" -- --depth=1 --filter=blob:none --sparse
+gh repo clone "$fork" "$temporary/registry" --no-upstream -- --depth=1 --filter=blob:none --sparse
 git -C "$temporary/registry" sparse-checkout set "packages/preview/$PKG_PREFIX"
 git -C "$temporary/registry" fetch --depth=1 "https://github.com/$upstream.git" main
 upstream_head="$(git -C "$temporary/registry" rev-parse FETCH_HEAD)"
