@@ -1,3 +1,12 @@
+#let web-url(url) = {
+  let folded = lower(url)
+  if folded.starts-with("http://") or folded.starts-with("https://") {
+    url
+  } else {
+    "https://" + url
+  }
+}
+
 #let resume(
   author: "",
   author-position: left,
@@ -74,7 +83,12 @@
   let contact-item(value, prefix: "", link-type: "") = {
     if value != "" {
       if link-type != "" {
-        link(link-type + value)[#(prefix + value)]
+        let destination = if link-type == "https://" {
+          web-url(value)
+        } else {
+          link-type + value
+        }
+        link(destination)[#(prefix + value)]
       } else {
         value
       }
@@ -198,14 +212,14 @@
   generic-one-by-two(
     left: {
       if role == "" {
-        [*#name* #if url != "" and dates != "" [ (#link("https://" + url)[#url])]]
+        [*#name* #if url != "" and dates != "" [ (#link(web-url(url))[#url])]]
       } else {
-        [*#role*, #name #if url != "" and dates != ""  [ (#link("https://" + url)[#url])]]
+        [*#role*, #name #if url != "" and dates != ""  [ (#link(web-url(url))[#url])]]
       }
     },
     right: {
       if dates == "" and url != "" {
-        link("https://" + url)[#url]
+        link(web-url(url))[#url]
       } else {
         dates
       }
@@ -222,7 +236,7 @@
   [
     *#name*, #issuer
     #if url != "" {
-      [ (#link("https://" + url)[#url])]
+      [ (#link(web-url(url))[#url])]
     }
     #h(1fr) #date
   ]
