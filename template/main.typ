@@ -23,6 +23,7 @@
   phone: phone,
   personal-site: personal-site,
   accent-color: "#26428b",
+  link-color: "#26428b",
   font: "New Computer Modern",
   paper: "us-letter",
   author-position: left,

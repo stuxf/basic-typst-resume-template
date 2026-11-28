@@ -20,6 +20,7 @@
   personal-site: personal-site,
   // Accent color is optional. Feel free to remove the next line if you want your resume to be in black and white
   accent-color: "#26428b",
+  link-color: "#26428b",
 )
 
 /*
