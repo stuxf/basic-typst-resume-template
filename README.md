@@ -1,4 +1,4 @@
-# Basic Resume
+# Basic Resume with photo
 
 <div align="center">Version 0.2.10</div>
 
@@ -10,7 +10,7 @@ Install this locally (instead of the official version) by running `just install-
 
 ## Sample Resume
 
-![example resume](https://raw.githubusercontent.com/stuxf/basic-typst-resume-template/main/thumbnail.png)
+![example resume](./thumbnail.png)
 
 ## Quick Start
 
