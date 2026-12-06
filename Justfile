@@ -22,6 +22,22 @@ update *args:
 package target:
   ./scripts/package "{{target}}"
 
+# format all Typst files with typstyle (same settings as the pre-commit hook)
+fmt:
+  typstyle --column 120 --inplace src template tests
+
+# install the prek git hooks (pre-commit, commit-msg, pre-push)
+hooks:
+  prek install
+
+# preview changelog entries for the Conventional Commits since the last release
+changelog:
+  git cliff --unreleased
+
+# prepend the release section for VERSION (e.g. 0.2.11) to CHANGELOG.md
+changelog-release version:
+  git cliff --unreleased --tag "v{{version}}" --prepend CHANGELOG.md
+
 # tag the committed release and submit it to Typst Universe using local Git/gh login
 publish *args:
   ./scripts/publish {{args}}

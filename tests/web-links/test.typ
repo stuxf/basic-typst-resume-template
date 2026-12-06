@@ -1,4 +1,4 @@
-#import "../../src/lib.typ": resume, project, certificates
+#import "../../src/lib.typ": certificates, project, resume
 
 // Attach destinations to queryable metadata so the test also runs on Typst 0.13.
 #show link: it => [#metadata(it.dest)<link-destination>#it]

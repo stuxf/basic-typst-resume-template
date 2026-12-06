@@ -1,0 +1,34 @@
+# Git hooks managed by prek: https://github.com/j178/prek
+# Set up once per clone with `prek install`, or `just hooks`.
+minimum_prek_version = "0.6.0"
+default_install_hook_types = ["pre-commit", "commit-msg", "pre-push"]
+
+# Commit messages must follow Conventional Commits; git-cliff builds the
+# changelog from them (see cliff.toml).
+[[repos]]
+repo = "https://github.com/compilerla/conventional-pre-commit"
+rev = "v4.5.0"
+hooks = [{ id = "conventional-pre-commit", stages = ["commit-msg"] }]
+
+[[repos]]
+repo = "local"
+
+# Same formatter and width as Tinymist's defaults, so the editor and the
+# hook agree. Uses the typstyle on PATH (brew install typstyle).
+[[repos.hooks]]
+id = "typstyle"
+name = "typstyle"
+language = "system"
+entry = "typstyle --column 120 --inplace"
+files = '\.typ$'
+
+# The same checks as CI: Tytanic visual tests and the packaged template.
+# Needs just, typst and tytanic (tt) 0.4.1 on PATH.
+[[repos.hooks]]
+id = "just-ci"
+name = "just ci"
+language = "system"
+entry = "just ci"
+pass_filenames = false
+always_run = true
+stages = ["pre-push"]
