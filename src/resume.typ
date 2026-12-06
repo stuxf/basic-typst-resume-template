@@ -278,7 +278,7 @@
       if role == "" {
         [*#name* #if url != "" and dates != "" [ (#link(web-url(url))[#url])]]
       } else {
-        [*#role*, #name #if url != "" and dates != ""  [ (#link(web-url(url))[#url])]]
+        [*#role*, #name #if url != "" and dates != "" [ (#link(web-url(url))[#url])]]
       }
     },
     right: {
