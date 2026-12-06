@@ -21,6 +21,17 @@ exclude = [
 	"/dist/",
 	"/example-resume.pdf",
 	"/example-resume.png",
+	# Local AI-agent and editor tooling (the skill folders contain symlinks,
+	# which scripts/package refuses to copy).
+	"/.agents/",
+	"/.claude/",
+	"/.vscode/",
+	"/skills-lock.json",
+	"/CLAUDE.md",
+	# Changelog and git-hook tooling
+	"/cliff.toml",
+	"/.cliffignore",
+	"/prek.toml",
 ]
 
 [template]
