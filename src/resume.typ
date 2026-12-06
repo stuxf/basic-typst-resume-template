@@ -22,9 +22,7 @@
   // Pass `read("your-photo.jpg", encoding: none)` (or `none`).
   profile-image: none,
   body,
-
 ) = {
-
   assert(
     header in ("horizontal", "vertical"),
     message: "header must be \"horizontal\" or \"vertical\", got: " + repr(header),
@@ -90,7 +88,7 @@
     }
   }
 
-let items = (
+  let items = (
     contact-item(pronouns),
     contact-item(phone, link-type: "tel:"),
     contact-item(location),
@@ -100,7 +98,11 @@ let items = (
     contact-item(linkedin, link-type: "https://"),
     contact-item(personal-site, link-type: "https://"),
     // contact-item(orcid, prefix: [#orcid-icon(color: rgb("#AECD54"))orcid.org/], link-type: "https://orcid.org/"),
-    contact-item(orcid, prefix: [#box(baseline: -0.08em, image("assets/orcid.svg", height: 1em, alt: "ORCID iD"))orcid.org/], link-type: "https://orcid.org/",),
+    contact-item(
+      orcid,
+      prefix: [#box(baseline: -0.08em, image("assets/orcid.svg", height: 1em, alt: "ORCID iD"))orcid.org/],
+      link-type: "https://orcid.org/",
+    ),
   )
 
   if header == "horizontal" {
@@ -200,8 +202,9 @@ let items = (
   start-date: "",
   end-date: "",
 ) = {
-    start-date + "--" + end-date
-  }
+  // Replace em dash with en dash but keep spaces otherwise it looks pretty cramped.
+  start-date + " " + $dash.en$ + " " + end-date
+}
 
 // Section components below
 #let edu(
