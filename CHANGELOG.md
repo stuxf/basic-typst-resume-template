@@ -1,6 +1,10 @@
 # Basic Resume Changelog
 
+<!-- git-cliff: end of header -->
+
 ## [Unreleased]
+
+<!-- Hand-written: fork changes from before Conventional Commits. Fold these into the first release that `just changelog-release` generates. -->
 
 - Fix em vs. en dashes [PR#40](https://github.com/stuxf/basic-typst-resume-template/pull/40)
 - Add option vertical personal info and profile photo

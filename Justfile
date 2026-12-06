@@ -22,6 +22,14 @@ update *args:
 package target:
   ./scripts/package "{{target}}"
 
+# preview changelog entries for the Conventional Commits since the last release
+changelog:
+  git cliff --unreleased
+
+# prepend the release section for VERSION (e.g. 0.2.11) to CHANGELOG.md
+changelog-release version:
+  git cliff --unreleased --tag "v{{version}}" --prepend CHANGELOG.md
+
 # tag the committed release and submit it to Typst Universe using local Git/gh login
 publish *args:
   ./scripts/publish {{args}}
