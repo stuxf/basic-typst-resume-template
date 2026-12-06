@@ -10,7 +10,7 @@ Install this locally (instead of the official version) by running `just install-
 
 ## Sample Resume
 
-![example resume](./thumbnail.png)
+![example resume](./example-resume.png)
 
 ## Quick Start
 

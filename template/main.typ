@@ -4,6 +4,8 @@
 #let name = "Stephen Xu"
 #let location = "San Diego, CA"
 #let email = "stxu@hmc.edu"
+// Include https:// to help some ATS parsers recognize links, especially portfolios.
+// Shorter addresses still work and are easier to type from paper.
 #let github = "github.com/stuxf"
 #let linkedin = "linkedin.com/in/stuxf"
 #let phone = "+1 (xxx) xxx-xxxx"
