@@ -202,8 +202,12 @@
   start-date: "",
   end-date: "",
 ) = {
-  // Replace em dash with en dash but keep spaces otherwise it looks pretty cramped.
-  start-date + " " + $dash.en$ + " " + end-date
+  if start-date == "" {
+    end-date
+  } else {
+    // Replace em dash with en dash but keep spaces otherwise it looks pretty cramped.
+    start-date + " " + $dash.en$ + " " + end-date
+  }
 }
 
 // Section components below
