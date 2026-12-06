@@ -1,6 +1,6 @@
 # Basic Resume Changelog
 
-## [v0.2.10b]
+## [Unreleased]
 
 - Fix em vs. en dashes [PR#40](https://github.com/stuxf/basic-typst-resume-template/pull/40)
 - Add option vertical personal info and profile photo

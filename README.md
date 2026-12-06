@@ -6,7 +6,7 @@ This is a template for a simple resume with an optional photo. The original temp
 
 This fork adds the option for a photo. Additionally, it contains [PR#40](https://github.com/stuxf/basic-typst-resume-template/pull/40) fixing the em dashes in the dates.
 
-Install this locally (instead of the official version) by running `just install-preview`.
+Install this fork locally by running `just install`, then import it as `@local/basic-resume:0.2.10` instead of `@preview/basic-resume:0.2.10`. The official package from Typst Universe stays untouched.
 
 ## Sample Resume
 
