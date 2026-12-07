@@ -93,6 +93,35 @@ A barebones resume looks like this, which you can use to get started.
 // ... more headers and stuff below
 ```
 
+## Contact Fields
+
+Every contact field is optional and shown only when set, in the order of this table.
+Profile fields accept a bare username or ID, or a full address; the header shows the
+short form and links to the full address.
+
+| Field | Example value | Shown as |
+|---|---|---|
+| `pronouns`, `location`, `nationality` | `"they/them"` | they/them |
+| `phone` | `"+1 (xxx) xxx-xxxx"` | +1 (xxx) xxx-xxxx (linked as `tel:`) |
+| `email` | `"stxu@hmc.edu"` | stxu@hmc.edu (linked as `mailto:`) |
+| `github`, `gitlab`, `codeberg` | `"stuxf"` or `"github.com/stuxf"` | github.com/stuxf |
+| `forgejo`, `gitea` | `"git.example.org/stuxf"` (self-hosted, so with the address) | git.example.org/stuxf |
+| `linkedin` | `"stuxf"` or `"linkedin.com/in/stuxf"` | linkedin.com/in/stuxf |
+| `mastodon` | `"@stuxf@mastodon.social"` or `"mastodon.social/@stuxf"` | @stuxf@mastodon.social |
+| `bluesky` | `"stuxf.bsky.social"` | @stuxf.bsky.social |
+| `matrix` | `"@stuxf:matrix.org"` | @stuxf:matrix.org |
+| `signal` | `"stuxf.01"`, or `("stuxf.01", "https://signal.me/#eu/…")` for a link | Signal: stuxf.01 |
+| `threema` | `"ABCD1234"` | Threema: ABCD1234 |
+| `discord` | `"stuxf"`, or `("stuxf", "https://discord.com/users/<id>")` for a link | Discord: stuxf |
+| `personal-site` | `"stuxf.dev"` | stuxf.dev |
+| `google-scholar` | the user ID, or the profile address | Google Scholar: AbC123xyz |
+| `researchgate` | `"Stephen-Xu"` | researchgate.net/profile/Stephen-Xu |
+| `dblp` | the PID, e.g. `"l/YannLeCun"` | dblp.org/pid/l/YannLeCun |
+| `orcid` | `"0000-0002-1825-0097"` | orcid.org/0000-0002-1825-0097, with the ORCID icon |
+
+Signal and Discord show plain text by default, because their profile links can't
+be built from a username: pass the name and the link from the app as a pair.
+
 ## Several Degrees or Roles at One Place
 
 Further degrees at the same institution go on extra lines below `edu`. Write each

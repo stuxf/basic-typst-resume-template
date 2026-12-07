@@ -7,6 +7,103 @@
   }
 }
 
+// Contact helpers. Each takes the value of one contact field and returns the
+// linked text shown in the header, or none for an empty value.
+
+// Removes a leading http:// or https:// (any case).
+#let strip-scheme(url) = {
+  let folded = lower(url)
+  if folded.starts-with("https://") { url.slice(8) } else if folded.starts-with("http://") { url.slice(7) } else { url }
+}
+
+// A profile on a site with a fixed address, e.g. base "github.com/". Takes a
+// bare username or ID ("stuxf"), or any address on the site ("github.com/stuxf",
+// with or without https:// or www.), and shows the address without the scheme.
+#let profile-item(value, base, prefix: none) = {
+  if value == "" { return none }
+  let address = strip-scheme(value)
+  let domain = lower(base.split("/").first())
+  let folded = lower(address).trim("www.", at: start, repeat: false)
+  let on-site = folded == domain or folded.starts-with(domain + "/")
+  if not on-site { address = base + address.trim("@", at: start, repeat: false) }
+  link(
+    if on-site { web-url(value) } else { "https://" + address },
+    if prefix == none { address } else [#prefix#address],
+  )
+}
+
+// A profile on a self-hosted site (Forgejo, Gitea), so the address is needed.
+#let self-hosted-item(value) = {
+  if value == "" { return none }
+  link(web-url(value), strip-scheme(value))
+}
+
+// A Mastodon account: @user@server, user@server or server/@user.
+#let mastodon-item(value) = {
+  if value == "" { return none }
+  let address = strip-scheme(value)
+  let parts = if address.contains("/@") {
+    address.split("/@").rev()
+  } else {
+    address.trim("@", at: start, repeat: false).split("@")
+  }
+  assert(parts.len() == 2, message: "mastodon must look like @user@server or server/@user, got: " + repr(value))
+  let (user, server) = parts
+  link("https://" + server + "/@" + user, "@" + user + "@" + server)
+}
+
+// A Bluesky handle: stuxf.bsky.social, @stuxf.bsky.social or bsky.app/profile/stuxf.bsky.social.
+#let bluesky-item(value) = {
+  if value == "" { return none }
+  let handle = strip-scheme(value)
+  if lower(handle).starts-with("bsky.app/profile/") { handle = handle.slice("bsky.app/profile/".len()) }
+  handle = handle.trim("@", at: start, repeat: false)
+  link("https://bsky.app/profile/" + handle, "@" + handle)
+}
+
+// A Matrix ID: @user:server, user:server or matrix.to/#/@user:server.
+#let matrix-item(value) = {
+  if value == "" { return none }
+  let id = strip-scheme(value)
+  if lower(id).starts-with("matrix.to/#/") { id = id.slice("matrix.to/#/".len()) }
+  id = "@" + id.trim("@", at: start, repeat: false)
+  assert(id.contains(":"), message: "matrix must look like @user:server, got: " + repr(value))
+  link("https://matrix.to/#/" + id, id)
+}
+
+// A service whose profile address isn't readable, shown as "Label: ID".
+#let labeled-item(label, id, url) = link(url, label + ": " + id)
+
+// A Google Scholar profile: the user ID, or the profile address containing user=ID.
+#let google-scholar-item(value) = {
+  if value == "" { return none }
+  let id = if value.contains("user=") { value.split("user=").at(1).split("&").first() } else { value }
+  labeled-item("Google Scholar", id, "https://scholar.google.com/citations?user=" + id)
+}
+
+// A Threema ID, or its threema.id address.
+#let threema-item(value) = {
+  if value == "" { return none }
+  let id = strip-scheme(value)
+  if lower(id).starts-with("threema.id/") { id = id.slice("threema.id/".len()) }
+  labeled-item("Threema", id, "https://threema.id/" + id)
+}
+
+// A Signal or Discord username, shown as plain text. Neither link can be built
+// from the username, so a link can be passed along: ("name", "https://...").
+#let messenger-item(label, value) = {
+  if value == "" { return none }
+  if type(value) == array {
+    assert(
+      value.len() == 2 and value.all(part => type(part) == str),
+      message: lower(label) + " must be a username or (username, link), got: " + repr(value),
+    )
+    labeled-item(label, value.at(0), value.at(1))
+  } else {
+    label + ": " + value
+  }
+}
+
 #let resume(
   author: "",
   jobtitle: "",
@@ -21,6 +118,21 @@
   phone: "",
   personal-site: "",
   orcid: "",
+  // Further profiles, shown in this order between the fields above
+  // (see the README for what each one takes)
+  gitlab: "",
+  codeberg: "",
+  forgejo: "",
+  gitea: "",
+  mastodon: "",
+  bluesky: "",
+  matrix: "",
+  signal: "",
+  threema: "",
+  discord: "",
+  google-scholar: "",
+  researchgate: "",
+  dblp: "",
   accent-color: "#000000",
   // "" keeps links in accent-color.
   link-color: "",
@@ -110,14 +222,26 @@
     contact-item(location),
     contact-item(nationality),
     contact-item(email, link-type: "mailto:"),
-    contact-item(github, link-type: "https://"),
-    contact-item(linkedin, link-type: "https://"),
+    profile-item(github, "github.com/"),
+    profile-item(gitlab, "gitlab.com/"),
+    profile-item(codeberg, "codeberg.org/"),
+    self-hosted-item(forgejo),
+    self-hosted-item(gitea),
+    profile-item(linkedin, "linkedin.com/in/"),
+    mastodon-item(mastodon),
+    bluesky-item(bluesky),
+    matrix-item(matrix),
+    messenger-item("Signal", signal),
+    threema-item(threema),
+    messenger-item("Discord", discord),
     contact-item(personal-site, link-type: "https://"),
-    // contact-item(orcid, prefix: [#orcid-icon(color: rgb("#AECD54"))orcid.org/], link-type: "https://orcid.org/"),
-    contact-item(
+    google-scholar-item(google-scholar),
+    profile-item(researchgate, "researchgate.net/profile/"),
+    profile-item(dblp, "dblp.org/pid/"),
+    profile-item(
       orcid,
-      prefix: [#box(baseline: -0.08em, image("assets/orcid.svg", height: 1em, alt: "ORCID iD"))orcid.org/],
-      link-type: "https://orcid.org/",
+      "orcid.org/",
+      prefix: box(baseline: -0.08em, image("assets/orcid.svg", height: 1em, alt: "ORCID iD")),
     ),
   )
 
@@ -134,7 +258,7 @@
           #text(weight: 700, size: 1.2em, fill: rgb(accent-color))[#jobtitle] \
         ]
         #{
-          items.filter(x => x != none).join("  |  ")
+          items.filter(x => x != none).map(box).join("  |  ")
         }
       ],
     )
