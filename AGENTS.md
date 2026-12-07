@@ -12,7 +12,7 @@ This repo (`origin` = Lxxrs/basic-typst-resume-template) builds on two others:
 
 - **`upstream` = [stuxf/basic-typst-resume-template](https://github.com/stuxf/basic-typst-resume-template).** The fork follows it as closely as possible and merges it in rather than rebasing.
 - **`fork` = [joelfischerr/basic-typst-resume-template](https://github.com/joelfischerr/basic-typst-resume-template).** Selected commits get cherry-picked. Taken: the auto-formatter pass, the en dash for date ranges, the vertical header with `profile-image` and `nationality`, the spaced en dash. Not taken: "Prepare for standalone package", "Update to v0.2.11".
-- **Unmerged upstream PRs** get ported selectively. Taken: #40 (en dash, through joelfischerr's commits), #46 (`link-color`; the fork defaults it to `""`, which falls back to `accent-color`, where #46 defaults to blue).
+- **Unmerged upstream PRs** get ported selectively. Taken: #40 (en dash, through joelfischerr's commits), #46 (`link-color`; the fork defaults it to `""`, which falls back to `accent-color`, where #46 defaults to blue), #45 (contact fields and username shortcuts only, rebuilt without `scienceicons`; icons are planned as bundled SVGs, see fork issue #15).
 
 These Taken / Not taken lists are the record of what the fork already contains. Commit IDs change on cherry-pick, so git alone can't tell. To sync or port anything, use the `sync-upstream` skill (`skills/sync-upstream/`).
 
