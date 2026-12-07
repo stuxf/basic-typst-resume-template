@@ -45,6 +45,7 @@ A barebones resume looks like this, which you can use to get started.
   link-color: "#26428b",
   font: "New Computer Modern",
   paper: "us-letter",
+  margin: 0.5in,
   author-position: left,
   personal-info-position: left,
   // Uncomment the lines below for a European-style CV header: your name,
