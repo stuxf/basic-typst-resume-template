@@ -40,7 +40,9 @@
  * You can use the specific formatting functions if needed
  * The following formatting functions are listed below
  * #edu(dates: "", degree: "", gpa: "", institution: "", location: "", consistent: false)
- * #work(company: "", dates: "", location: "", title: "")
+ * #degree(dates: "", degree: "", gpa: "") for a further degree, directly below an edu
+ * #work(company: "", dates: "", location: "", title: "", company-first: false)
+ * #role(dates: "", title: "") for a further role, below a company-first work
  * #project(dates: "", name: "", role: "", url: "")
  * certificates(name: "", issuer: "", url: "", date: "")
  * #extracurriculars(activity: "", dates: "")
