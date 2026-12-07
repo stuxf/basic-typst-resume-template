@@ -2,6 +2,8 @@
 # Set up once per clone with `prek install`, or `just hooks`.
 minimum_prek_version = "0.6.0"
 default_install_hook_types = ["pre-commit", "commit-msg", "pre-push"]
+# Hooks without their own `stages` run only on commit, not again on push.
+default_stages = ["pre-commit"]
 
 # Commit messages must follow Conventional Commits; git-cliff builds the
 # changelog from them (see cliff.toml).
@@ -10,17 +12,17 @@ repo = "https://github.com/compilerla/conventional-pre-commit"
 rev = "v4.5.0"
 hooks = [{ id = "conventional-pre-commit", stages = ["commit-msg"] }]
 
+# The official typstyle hook. Its tags match typstyle releases, and prek
+# builds exactly that version (needs cargo). `just update-hooks` moves it to
+# the latest release. Width matches Tinymist's default, so the editor and the
+# hook agree.
+[[repos]]
+repo = "https://github.com/typstyle-rs/pre-commit-typstyle"
+rev = "v0.15.4"
+hooks = [{ id = "typstyle", args = ["--column", "120", "--inplace"] }]
+
 [[repos]]
 repo = "local"
-
-# Same formatter and width as Tinymist's defaults, so the editor and the
-# hook agree. Uses the typstyle on PATH (brew install typstyle).
-[[repos.hooks]]
-id = "typstyle"
-name = "typstyle"
-language = "system"
-entry = "typstyle --column 120 --inplace"
-files = '\.typ$'
 
 # The same checks as CI: Tytanic visual tests and the packaged template.
 # Needs just, typst and tytanic (tt) 0.4.1 on PATH.

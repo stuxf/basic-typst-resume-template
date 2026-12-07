@@ -22,13 +22,17 @@ update *args:
 package target:
   ./scripts/package "{{target}}"
 
-# format all Typst files with typstyle (same settings as the pre-commit hook)
+# format all Typst files with the hook's pinned typstyle (see prek.toml)
 fmt:
-  typstyle --column 120 --inplace src template tests
+  prek run typstyle --all-files
 
 # install the prek git hooks (pre-commit, commit-msg, pre-push)
 hooks:
   prek install
+
+# move hook repos (typstyle, conventional-pre-commit) to their latest release tags
+update-hooks:
+  prek update
 
 # preview changelog entries for the Conventional Commits since the last release
 changelog:
