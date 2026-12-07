@@ -10,7 +10,9 @@ Install this fork locally by running `just install`, then import it as `@local/b
 
 ## Sample Resume
 
-![example resume](./example-resume.png)
+![Example resume rendered from the starter template](./example-resume.svg)
+
+Also available as [PDF](./example-resume.pdf).
 
 ## Quick Start
 
@@ -106,3 +108,5 @@ right.
 
 `profile-image` defaults to `none` (no photo), and is only valid together
 with `header: "vertical"`.
+
+![Example resume with the vertical header and a profile photo](./example-resume-photo.svg)

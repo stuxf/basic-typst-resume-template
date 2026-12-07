@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Render the example assets from the packaged starter template.
+
+Writes to the repository root:
+- thumbnail.png: the Typst Universe preview. Universe accepts only PNG or
+  lossless WebP, so it stays a PNG, rendered at Universe's recommended 250 PPI.
+- example-resume.pdf and example-resume.svg: the template as initialized.
+- example-resume-photo.svg: the same template with its commented-out photo
+  header lines (jobtitle, header, profile-image) switched on.
+
+The output is reproducible. The PDF creation date is the last commit that
+touched src/ or template/, so re-rendering unchanged sources gives no git diff.
+"""
+
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import tomllib
+
+
+ROOT = Path(__file__).resolve().parent.parent
+PHOTO_LINES = re.compile(r"^(\s*)// ((?:jobtitle|header|profile-image):)", re.MULTILINE)
+
+
+def source_timestamp() -> str:
+    stamp = subprocess.run(
+        ["git", "log", "-1", "--format=%ct", "--", "src", "template"],
+        cwd=ROOT, check=True, capture_output=True, text=True,
+    ).stdout.strip()
+    if not stamp:
+        raise ValueError("no commit touches src/ or template/ (shallow clone? use fetch-depth: 0)")
+    return stamp
+
+
+def main() -> None:
+    compiler = os.environ.get("TYPST", "typst")
+    manifest = tomllib.loads((ROOT / "typst.toml").read_text(encoding="utf-8"))
+    package, template = manifest["package"], manifest["template"]
+    stamp = source_timestamp()
+    subprocess.run([compiler, "--version"], check=True)
+
+    with tempfile.TemporaryDirectory(prefix="typst-assets-") as temporary:
+        temporary = Path(temporary)
+        packages = temporary / "packages"
+        subprocess.run([str(ROOT / "scripts/package"), str(packages / "preview")], check=True)
+        project = temporary / "project"
+        shutil.copytree(packages / "preview" / package["name"] / package["version"] / template["path"], project)
+        entrypoint = project / template["entrypoint"]
+
+        photo, count = PHOTO_LINES.subn(r"\1\2", entrypoint.read_text(encoding="utf-8"))
+        if count != 3:
+            raise ValueError(f"expected 3 commented photo-header lines in the template, found {count}")
+        photo_entrypoint = project / "photo.typ"
+        photo_entrypoint.write_text(photo, encoding="utf-8")
+
+        def render(source: Path, output: str, *options: str) -> None:
+            result = subprocess.run(
+                [compiler, "compile", "--root", str(project), "--package-path", str(packages),
+                 "--package-cache-path", str(temporary / "cache"), "--ignore-system-fonts",
+                 "--creation-timestamp", stamp, "--diagnostic-format", "short",
+                 *options, str(source), str(ROOT / output)],
+                capture_output=True, text=True,
+            )
+            if result.returncode or re.search(r"(?:^|\s)warning:", result.stderr):
+                raise ValueError(f"rendering {output} failed (warnings are errors):\n{result.stderr}")
+            print(f"Rendered {output}")
+
+        render(entrypoint, template["thumbnail"], "--pages", "1", "--ppi", "250")
+        render(entrypoint, "example-resume.pdf")
+        render(entrypoint, "example-resume.svg", "--pages", "1")
+        render(photo_entrypoint, "example-resume-photo.svg", "--pages", "1")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
+        sys.exit(f"Rendering assets failed: {error}")

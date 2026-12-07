@@ -39,6 +39,10 @@ update-skill name:
   npx -y skills add ./skills --skill "{{name}}" -y
   npx -y skills install -y
 
+# render thumbnail.png and the example-resume PDF/SVGs from the packaged template
+assets:
+  ./scripts/assets
+
 # preview changelog entries for the Conventional Commits since the last release
 changelog:
   git cliff --unreleased
