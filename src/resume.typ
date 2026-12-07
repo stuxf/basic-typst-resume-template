@@ -234,6 +234,8 @@
   // Makes dates on upper right like rest of components
   consistent: false,
 ) = {
+  // The GPA follows the degree on its line, e.g. "Bachelor of Science, GPA: 3.9/4.0".
+  let degree = if gpa == "" { degree } else if degree == "" [GPA: #gpa] else [#degree, GPA: #gpa]
   if consistent {
     // edu-constant style (dates top-right, location bottom-right)
     generic-two-by-two(
