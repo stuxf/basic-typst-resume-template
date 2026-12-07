@@ -34,6 +34,11 @@ hooks:
 update-hooks:
   prek update
 
+# reinstall one of this repo's own skills after editing it in skills/<name>/
+update-skill name:
+  npx -y skills add ./skills --skill "{{name}}" -y
+  npx -y skills install -y
+
 # preview changelog entries for the Conventional Commits since the last release
 changelog:
   git cliff --unreleased

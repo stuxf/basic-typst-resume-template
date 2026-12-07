@@ -1,0 +1,269 @@
+{
+  "skills": {
+    "acquire-codebase-knowledge": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "70d25e06e176bd7010562256ecb752f7aaa777d65cec3776c66ccc762847b8f2",
+      "skillPath": "skills/acquire-codebase-knowledge/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "ai-ready": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "5b12d391935810260b1078c76831dc38fbaf1b6fcaa0dfa9e7b251bb26e2929e",
+      "skillPath": "skills/ai-ready/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "architecture-blueprint-generator": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "c18a34455f2903858f25dd633049dd019fee0bafb7e5a4c431d7cdb9bbc9f32a",
+      "skillPath": "skills/architecture-blueprint-generator/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "claude-handoff": {
+      "commit": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+      "computedHash": "e903af941877ac195671a1eff550ba42266f5f5a4028ebeae4cd1fec82b88dd4",
+      "skillPath": "skills/in-progress/claude-handoff/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "code-review": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "85b70ddbb85f3212b1ade03a8c15ae39a308c684385d61a8e259f41f8fea83e3",
+      "skillPath": ".github/skills/code-review/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "codebase-design": {
+      "commit": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+      "computedHash": "d40f025dc1b0f2020663260f38f2bcb8d6ed3523afb11e5fda624b01238677e8",
+      "skillPath": "skills/engineering/codebase-design/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "commit-message-storyteller": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "1317f7dca20c853cab58f9f5f46cff316487035c45c994fa5dd24843043c8c8d",
+      "skillPath": "skills/commit-message-storyteller/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "conventional-branch": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "98a117b3ab49baad3767a576e3e8efa4f68d0ebc2d9ff396235d0263d5235d0e",
+      "skillPath": "skills/conventional-branch/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "conventional-commit": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "03c0c972e8d881f8d369f3bd4205761109feba7b770523c50bcba6f3c83e685f",
+      "skillPath": "skills/conventional-commit/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "create-architectural-decision-record": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "39fdd31681a04208dd54e0705a22803fdf40afa0a2d6f1b3b6d34adf00e5cecf",
+      "skillPath": "skills/create-architectural-decision-record/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "create-readme": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "59e7a20cc6e183f31c0161a619b66f96d05656378c1cef886522b6845d33c953",
+      "skillPath": "skills/create-readme/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "diagnosing-bugs": {
+      "commit": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+      "computedHash": "87c78ae966e591f9ceb177789cc5cc9de69277cd26679ffd36ca5300f430d513",
+      "skillPath": "skills/engineering/diagnosing-bugs/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "doc-and-modernize": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "15f49342b82814a4bd84cf498309b6ca9bbd6a59765c76fb84c167a28810de8b",
+      "skillPath": "skills/doc-and-modernize/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "documentation-writer": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "b2de0a266264b7a994d9bf1b771d3b35ab3780d16ccd658ffceb2936d3df1db6",
+      "skillPath": "skills/documentation-writer/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "find-skills": {
+      "commit": "71e158fd4abf3aa2f1c9d51d06e83d74a1cfa862",
+      "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "folder-structure-blueprint-generator": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "1004b01db9ee541ccc9240374bc14f336b4be2012e468cd107e573634557b0da",
+      "skillPath": "skills/folder-structure-blueprint-generator/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "git-guardrails-claude-code": {
+      "commit": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+      "computedHash": "7aa92e9d469c6cd0b24ed8accb2e4be681c44c1524d71604c06b4055b7b56482",
+      "skillPath": "skills/misc/git-guardrails-claude-code/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "grill-me": {
+      "commit": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+      "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "grill-with-docs": {
+      "commit": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+      "computedHash": "02e258f41d210f9b2e7cce9faf62b3c59e8fcebe5d2736369c3cd07d471324f8",
+      "skillPath": "skills/engineering/grill-with-docs/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "handoff": {
+      "commit": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+      "computedHash": "1b0bcb3a4fc86b2fd3ced50146d519ae7a244097b56c9ae5c806e81654fddafb",
+      "skillPath": "skills/productivity/handoff/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "prek": {
+      "commit": "1832213e1560131685110d2294c112390a6f2a72",
+      "computedHash": "5599eb178172bd1717e30542e4a8cbd143897542df6371e7187abef8f6bd2d26",
+      "skillPath": "skills/prek/SKILL.md",
+      "source": "j178/prek",
+      "sourceType": "github"
+    },
+    "project-workflow-analysis-blueprint-generator": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "84f5568a7499bea143d7469e2e9736fde8aab771b6174908e63446cd18134770",
+      "skillPath": "skills/project-workflow-analysis-blueprint-generator/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "prompt-optimizer": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "0292eb52920eb175530ea980ac7249f676981728f2b44c9a89c0fa1ade0bac7f",
+      "skillPath": "skills/prompt-optimizer/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "refactor": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "135501448a53aa6515fe0e1b72496947e5a24eb9493c3df4c929692fc4753da0",
+      "skillPath": "skills/refactor/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "refactor-method-complexity-reduce": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "72fe8b0bf8afa09012f0f94e87b65cab7f2363720ddfec33e3035fb3239bc5ea",
+      "skillPath": "skills/refactor-method-complexity-reduce/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "refactor-plan": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "187f92a4651dee3cfedad4f391939e86d141bcbb53e95d4b0bc657814fee3be6",
+      "skillPath": "skills/refactor-plan/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "research": {
+      "commit": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+      "computedHash": "7662666af51f8b1672ed7d88360d4b82656da21bb7b11c49e956eeb3036b85d5",
+      "skillPath": "skills/engineering/research/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "suggest-awesome-github-copilot-agents": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "0124539a9578a411aaa78d47e0ec18b60bfea6fc5dcecb5acae7ad2f073a9295",
+      "skillPath": "skills/suggest-awesome-github-copilot-agents/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "suggest-awesome-github-copilot-skills": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "fc8351afdaf1370eb2f7635668c32c0cb15f32e2ca5231026a9a0767e290f3d9",
+      "skillPath": "skills/suggest-awesome-github-copilot-skills/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "sync-upstream": {
+      "computedHash": "3a11c31028330b664b65d5957501399ab0a3eaff6941e46e84062db4ebf35f05",
+      "source": "./skills",
+      "sourceType": "local"
+    },
+    "technical-job-search": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "e4e1e15c4f2d825c28e3e5d414dbdfaf5e69675794f16c02e757dcdb4e2b122f",
+      "skillPath": "skills/technical-job-search/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "typst": {
+      "commit": "7b68017186e079f6c95933f08418e8164582ff3f",
+      "computedHash": "32c31a457cfc11fadc5683ab3b287d95dbdc826fe8bbfb3fe7eb8f589f04efbe",
+      "skillPath": "skills/typst/SKILL.md",
+      "source": "lucifer1004/claude-skill-typst",
+      "sourceType": "github"
+    },
+    "typst-cv": {
+      "commit": "75348336157e27ccf8aae6e2d6cafd999f08e89d",
+      "computedHash": "c9cb232b96fd8129fdf7242396466cad7748038041dc53a9260b8cf4429f4f0b",
+      "skillPath": "skills/typst-cv/SKILL.md",
+      "source": "tylina/tylina-skill",
+      "sourceType": "github"
+    },
+    "typst-linguistics": {
+      "commit": "75348336157e27ccf8aae6e2d6cafd999f08e89d",
+      "computedHash": "8c273e67be688f89065bcc294bdaa105a779ccc54252b29a53d360a20c9f72ba",
+      "skillPath": "skills/typst-linguistics/SKILL.md",
+      "source": "tylina/tylina-skill",
+      "sourceType": "github"
+    },
+    "typst-office": {
+      "commit": "75348336157e27ccf8aae6e2d6cafd999f08e89d",
+      "computedHash": "5eb93b40eeb1425d925b72f858bc4c1e3c7151bffbbfe4654011659c32322905",
+      "skillPath": "skills/typst-office/SKILL.md",
+      "source": "tylina/tylina-skill",
+      "sourceType": "github"
+    },
+    "typst-writing-document": {
+      "commit": "1767f924aa3d4a403fd7cbc1c19317240578cd6a",
+      "computedHash": "aeb987ac04454399ab5f6ba2e06a1136b3646f0f0feff52931c93676baea4ace",
+      "skillPath": ".codex/skills/typst-writing-document/SKILL.md",
+      "source": "Myriad-Dreamin/tinymist",
+      "sourceType": "github"
+    },
+    "update-specification": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "45b76a500d27f85e311cb288bc9a37a87ec895559534059034ab35543148f9fa",
+      "skillPath": "skills/update-specification/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "writing-for-agents": {
+      "commit": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+      "computedHash": "e79a2476b2417b228922453478d9505a6b9af19f3a412e560728ce62ed3555ca",
+      "skillPath": "skills/productivity/writing-for-agents/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

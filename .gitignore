@@ -1,0 +1,7 @@
+# Agent skills are installed from skills-lock.json: run `npx skills install`.
+# This repo's own skills live in skills/; edit them there, not in these folders.
+/.agents/
+/.claude/skills/
+
+# Personal Claude Code settings
+/.claude/settings.local.json
