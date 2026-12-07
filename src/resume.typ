@@ -32,10 +32,12 @@
   )
 }
 
-// A profile on a self-hosted site (Forgejo, Gitea), so the address is needed.
-#let self-hosted-item(value) = {
+// A web address, e.g. a personal website or a profile on a self-hosted site
+// (Forgejo, Gitea). Shown without https:// and a trailing "/", while the link
+// carries the full address.
+#let web-link(value) = {
   if value == "" { return none }
-  link(web-url(value), strip-scheme(value))
+  link(web-url(value), strip-scheme(value).trim("/", at: end))
 }
 
 // A Mastodon account: @user@server, user@server or server/@user.
@@ -212,12 +214,7 @@
   let contact-item(value, prefix: "", link-type: "") = {
     if value != "" {
       if link-type != "" {
-        let destination = if link-type == "https://" {
-          web-url(value)
-        } else {
-          link-type + value
-        }
-        link(destination)[#(prefix + value)]
+        link(link-type + value)[#(prefix + value)]
       } else {
         value
       }
@@ -234,8 +231,8 @@
     ("github", profile-item(github, "github.com/")),
     ("gitlab", profile-item(gitlab, "gitlab.com/")),
     ("codeberg", profile-item(codeberg, "codeberg.org/")),
-    ("forgejo", self-hosted-item(forgejo)),
-    ("gitea", self-hosted-item(gitea)),
+    ("forgejo", web-link(forgejo)),
+    ("gitea", web-link(gitea)),
     ("linkedin", profile-item(linkedin, "linkedin.com/in/")),
     ("mastodon", mastodon-item(mastodon)),
     ("bluesky", bluesky-item(bluesky)),
@@ -243,7 +240,7 @@
     ("signal", messenger-item("Signal", signal)),
     ("threema", threema-item(threema)),
     ("discord", messenger-item("Discord", discord)),
-    ("personal-site", contact-item(personal-site, link-type: "https://")),
+    ("personal-site", web-link(personal-site)),
     ("google-scholar", google-scholar-item(google-scholar)),
     ("researchgate", profile-item(researchgate, "researchgate.net/profile/")),
     (none, profile-item(dblp, "dblp.org/pid/")),
@@ -454,14 +451,14 @@
   generic-one-by-two(
     left: {
       if role == "" {
-        [*#name* #if url != "" and dates != "" [ (#link(web-url(url))[#url])]]
+        [*#name* #if url != "" and dates != "" [ (#web-link(url))]]
       } else {
-        [*#role*, #name #if url != "" and dates != "" [ (#link(web-url(url))[#url])]]
+        [*#role*, #name #if url != "" and dates != "" [ (#web-link(url))]]
       }
     },
     right: {
       if dates == "" and url != "" {
-        link(web-url(url))[#url]
+        web-link(url)
       } else {
         dates
       }
@@ -478,7 +475,7 @@
   [
     *#name*, #issuer
     #if url != "" {
-      [ (#link(web-url(url))[#url])]
+      [ (#web-link(url))]
     }
     #h(1fr) #date
   ]

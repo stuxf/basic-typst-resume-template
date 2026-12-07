@@ -1,6 +1,5 @@
 #import "../../src/resume.typ": (
-  bluesky-item, google-scholar-item, mastodon-item, matrix-item, messenger-item, profile-item, self-hosted-item,
-  threema-item,
+  bluesky-item, google-scholar-item, mastodon-item, matrix-item, messenger-item, profile-item, threema-item, web-link,
 )
 
 // Every accepted input form of a contact field gives the same link and shown text.
@@ -25,8 +24,9 @@
 )
 #assert.eq(profile-item("", "github.com/"), none)
 
-#check(self-hosted-item("git.example.org/stuxf"), "https://git.example.org/stuxf", "git.example.org/stuxf")
-#check(self-hosted-item("https://git.example.org/stuxf"), "https://git.example.org/stuxf", "git.example.org/stuxf")
+#check(web-link("git.example.org/stuxf"), "https://git.example.org/stuxf", "git.example.org/stuxf")
+#check(web-link("https://git.example.org/stuxf"), "https://git.example.org/stuxf", "git.example.org/stuxf")
+#check(web-link("https://stuxf.dev/"), "https://stuxf.dev/", "stuxf.dev")
 
 #for value in (
   "@stuxf@mastodon.social",
