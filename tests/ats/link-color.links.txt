@@ -1,0 +1,4 @@
+Page  Type  URL
+  1  Annotation  mailto:someone@example.org
+  1  Annotation  https://github.com/example
+  1  Annotation  https://example.org

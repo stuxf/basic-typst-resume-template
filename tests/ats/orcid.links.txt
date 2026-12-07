@@ -1,0 +1,4 @@
+Page  Type  URL
+  1  Annotation  mailto:researcher@example.org
+  1  Annotation  https://orcid.org/0000-0002-1825-0097
+  1  Annotation  https://orcid.org/0000-0002-1825-0097

@@ -1,0 +1,7 @@
+Page  Type  URL
+  1  Annotation  tel:+1 (xxx) xxx-xxxx
+  1  Annotation  mailto:stxu@hmc.edu
+  1  Annotation  https://github.com/stuxf
+  1  Annotation  https://linkedin.com/in/stuxf
+  1  Annotation  https://stuxf.dev
+  1  Annotation  https://hyperschedule.io

@@ -3,8 +3,11 @@
 
 Renders the packaged starter template and every visual test (tests/<name>/
 with a ref/ folder) to PDF, extracts the text with poppler's pdftotext, once
-in reading order and once with -layout, and compares it with the committed
-snapshots in tests/ats/<name>.raw.txt and tests/ats/<name>.layout.txt.
+in reading order and once with -layout, and the link targets with pdfinfo
+-url, and compares them with the committed snapshots in
+tests/ats/<name>.raw.txt, <name>.layout.txt and <name>.links.txt. The links
+matter because the visible text is not the full address: "github.com/stuxf"
+links to https://github.com/stuxf, and a Signal username to its signal.me link.
 
 Usage: scripts/ats [--update]
   --update  rewrite the snapshots instead of comparing them.
@@ -34,7 +37,7 @@ import unicodedata
 
 ROOT = Path(__file__).resolve().parent.parent
 SNAPSHOTS = ROOT / "tests" / "ats"
-MODES = {"raw": [], "layout": ["-layout"]}
+MODES = {"raw": ["pdftotext"], "layout": ["pdftotext", "-layout"], "links": ["pdfinfo", "-url"]}
 
 
 def odd_characters(text: str) -> list[str]:
@@ -71,7 +74,7 @@ def main() -> None:
     compiler = os.environ.get("TYPST", "typst")
     manifest = tomllib.loads((ROOT / "typst.toml").read_text(encoding="utf-8"))
     package, template = manifest["package"], manifest["template"]
-    for tool in ("pdftotext", "pdffonts"):
+    for tool in ("pdftotext", "pdffonts", "pdfinfo"):
         if not shutil.which(tool):
             raise ValueError(f"{tool} not found: install poppler (brew install poppler, apt install poppler-utils)")
 
@@ -102,10 +105,9 @@ def main() -> None:
             for problem in font_problems(pdf):
                 failures.append(f"{name}: {problem}")
             for mode, options in MODES.items():
-                extracted = subprocess.run(
-                    ["pdftotext", "-enc", "UTF-8", *options, str(pdf), "-"],
-                    check=True, capture_output=True, text=True,
-                ).stdout
+                tool, *flags = options
+                command = [tool, "-enc", "UTF-8", *flags, str(pdf)] + (["-"] if tool == "pdftotext" else [])
+                extracted = subprocess.run(command, check=True, capture_output=True, text=True).stdout
                 if mode == "raw" and (odd := odd_characters(extracted)):
                     failures.append(f"{name}: unreadable characters {', '.join(odd)}")
                 actual = normalize(extracted)

@@ -1,0 +1,5 @@
+Page  Type  URL
+  1  Annotation  tel:+33 1 23 45 67 89
+  1  Annotation  https://github.com/example
+  1  Annotation  https://linkedin.com/in/example
+  1  Annotation  https://example.org

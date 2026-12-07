@@ -1,0 +1,18 @@
+Page  Type  URL
+  1  Annotation  tel:+49 30 1234567
+  1  Annotation  mailto:someone@example.org
+  1  Annotation  https://github.com/example
+  1  Annotation  https://gitlab.com/example
+  1  Annotation  https://codeberg.org/example
+  1  Annotation  https://git.example.org/example
+  1  Annotation  https://gitea.example.org/example
+  1  Annotation  https://linkedin.com/in/example
+  1  Annotation  https://mastodon.social/@example
+  1  Annotation  https://bsky.app/profile/example.bsky.social
+  1  Annotation  https://matrix.to/#/@example:matrix.org
+  1  Annotation  https://threema.id/ABCD1234
+  1  Annotation  https://example.org
+  1  Annotation  https://scholar.google.com/citations?user=AbC123xyz
+  1  Annotation  https://researchgate.net/profile/Example-Person
+  1  Annotation  https://dblp.org/pid/e/Example
+  1  Annotation  https://orcid.org/0000-0002-1825-0097
