@@ -8,7 +8,6 @@ github.com/example |
 gitlab.com/example |
 codeberg.org/example |
 git.example.org/example |
-gitea.example.org/example |
 linkedin.com/in/example |
 @example@mastodon.social |
 @example.bsky.social |

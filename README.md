@@ -104,7 +104,7 @@ without `https://`, and every item links to the full address.
 | `phone` | `"+1 (xxx) xxx-xxxx"` | +1 (xxx) xxx-xxxx (linked as `tel:`) |
 | `email` | `"stxu@hmc.edu"` | stxu@hmc.edu (linked as `mailto:`) |
 | `github`, `gitlab`, `codeberg` | `"stuxf"` or `"github.com/stuxf"` | github.com/stuxf |
-| `forgejo`, `gitea` | `"git.example.org/stuxf"` (self-hosted, so with the address) | git.example.org/stuxf |
+| `forgejo` | `"git.example.org/stuxf"` (self-hosted, so with the address) | git.example.org/stuxf |
 | `linkedin` | `"stuxf"` or `"linkedin.com/in/stuxf"` | linkedin.com/in/stuxf |
 | `mastodon` | `"@stuxf@mastodon.social"` or `"mastodon.social/@stuxf"` | @stuxf@mastodon.social |
 | `bluesky` | `"stuxf.bsky.social"` | @stuxf.bsky.social |

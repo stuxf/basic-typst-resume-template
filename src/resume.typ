@@ -33,7 +33,7 @@
 }
 
 // A web address, e.g. a personal website or a profile on a self-hosted site
-// (Forgejo, Gitea). Shown without https:// and a trailing "/", while the link
+// (Forgejo). Shown without https:// and a trailing "/", while the link
 // carries the full address.
 #let web-link(value) = {
   if value == "" { return none }
@@ -136,7 +136,6 @@
   gitlab: "",
   codeberg: "",
   forgejo: "",
-  gitea: "",
   mastodon: "",
   bluesky: "",
   matrix: "",
@@ -233,7 +232,6 @@
     ("gitlab", profile-item(gitlab, "gitlab.com/")),
     ("codeberg", profile-item(codeberg, "codeberg.org/")),
     ("forgejo", web-link(forgejo)),
-    ("gitea", web-link(gitea)),
     ("linkedin", profile-item(linkedin, "linkedin.com/in/")),
     ("mastodon", mastodon-item(mastodon)),
     ("bluesky", bluesky-item(bluesky)),

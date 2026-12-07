@@ -13,7 +13,6 @@
   gitlab: "example",
   codeberg: "example",
   forgejo: "git.example.org/example",
-  gitea: "gitea.example.org/example",
   linkedin: "example",
   mastodon: "@example@mastodon.social",
   bluesky: "example.bsky.social",
