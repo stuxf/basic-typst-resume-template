@@ -9,6 +9,7 @@
   author-position: center,
   personal-info-position: center,
   accent-color: "#26428b",
+  link-color: "#26428b",
   location: "Paris, France",
   phone: "+33 1 23 45 67 89",
   github: "github.com/example",
