@@ -1,5 +1,6 @@
   Exemple de CV
-  +33 1 23 45 67 89 | Paris, France | github.com/example | linkedin.com/in/example | example.org
+  +33 1 23 45 67 89 |  Paris, France |  github.com/example |  linkedin.com/in/example |
+  example.org
 
 Formation
 Université Exemple  2024

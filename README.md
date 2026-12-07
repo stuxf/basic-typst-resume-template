@@ -95,8 +95,8 @@ A barebones resume looks like this, which you can use to get started.
 ## Contact Fields
 
 Every contact field is optional and shown only when set, in the order of this table.
-Profile fields accept a bare username or ID, or a full address; the header shows the
-short form and links to the full address.
+Profile fields accept a bare username or ID, or a full address. Addresses show
+without `https://`, and every item links to the full address.
 
 | Field | Example value | Shown as |
 |---|---|---|
@@ -109,21 +109,24 @@ short form and links to the full address.
 | `mastodon` | `"@stuxf@mastodon.social"` or `"mastodon.social/@stuxf"` | @stuxf@mastodon.social |
 | `bluesky` | `"stuxf.bsky.social"` | @stuxf.bsky.social |
 | `matrix` | `"@stuxf:matrix.org"` | @stuxf:matrix.org |
-| `signal` | `"stuxf.01"`, or `("stuxf.01", "https://signal.me/#eu/…")` for a link | Signal: stuxf.01 |
-| `threema` | `"ABCD1234"` | Threema: ABCD1234 |
-| `discord` | `"stuxf"`, or `("stuxf", "https://discord.com/users/<id>")` for a link | Discord: stuxf |
-| `personal-site` | `"stuxf.dev"` | stuxf.dev |
-| `google-scholar` | the user ID, or the profile address | Google Scholar: AbC123xyz |
+| `signal` | `"stuxf.01"`, or `("stuxf.01", "https://signal.me/#eu/…")` for a link | stuxf.01 |
+| `threema` | `"ABCD1234"` | ABCD1234 |
+| `discord` | `"stuxf"`, or `("stuxf", "https://discord.com/users/<id>")` for a link | stuxf |
+| `personal-site` | `"stuxf.dev"` or `"https://stuxf.dev/"` | stuxf.dev |
+| `google-scholar` | the user ID, or the profile address | AbC123xyz |
 | `researchgate` | `"Stephen-Xu"` | researchgate.net/profile/Stephen-Xu |
 | `dblp` | the PID, e.g. `"l/YannLeCun"` | dblp.org/pid/l/YannLeCun |
-| `orcid` | `"0000-0002-1825-0097"` | orcid.org/0000-0002-1825-0097, with the ORCID icon |
+| `orcid` | `"0000-0002-1825-0097"` | orcid.org/0000-0002-1825-0097 |
 
-Signal and Discord show plain text by default, because their profile links can't
-be built from a username: pass the name and the link from the app as a pair.
+Each item has an icon in the link color (or the accent color), which names the
+service. Messenger usernames and the Google Scholar ID show without their long
+links, which stay behind the text. Signal and Discord links can't be built from
+a username: pass the name and the link from the app as a pair.
 
-`contact-icons: true` puts an icon before each item, in the link color (or the
-accent color). The icons are images, so they add no text that an ATS would have
-to read. dblp has no icon; ORCID keeps its official icon.
+`contact-icons: false` leaves out the icons. Signal, Threema, Discord and Google
+Scholar then get a label, e.g. "Signal: stuxf.01", and ORCID gets its official
+iD icon. The icons are images, so either way they add no text that an ATS would
+have to read.
 
 ## Several Degrees or Roles at One Place
 
@@ -196,8 +199,10 @@ the text next to it.
 
 The package is released under the [Unlicense](LICENSE), except for these bundled icons:
 
-- `src/assets/icons/*.svg`: [Font Awesome Free](https://fontawesome.com) 7.3.1 icons by Fonticons, Inc.,
-  licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- `src/assets/icons/*.svg` except `dblp.svg`: [Font Awesome Free](https://fontawesome.com) 7.3.1 icons by
+  Fonticons, Inc., licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
   ([Font Awesome Free license](https://fontawesome.com/license/free)). Each file keeps its attribution comment.
+- `src/assets/icons/dblp.svg`: the dblp icon from [Simple Icons](https://simpleicons.org), under
+  [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 - `src/assets/orcid.svg`: the ORCID iD icon, provided by ORCID under
   [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).

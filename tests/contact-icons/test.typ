@@ -1,9 +1,8 @@
 #import "../../src/lib.typ": *
 
-// contact-icons: each item gets its icon in the link color.
+// Every contact field set, each with its icon in the link color.
 #show: resume.with(
   author: "Contact Icons Example",
-  contact-icons: true,
   accent-color: "#26428b",
   pronouns: "they/them",
   phone: "+49 30 1234567",

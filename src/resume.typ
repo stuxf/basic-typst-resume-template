@@ -73,50 +73,48 @@
   link("https://matrix.to/#/" + id, id)
 }
 
-// A service whose profile address isn't readable, shown as "Label: ID".
-#let labeled-item(label, id, url) = link(url, label + ": " + id)
+// A service whose profile address isn't readable, shown as "Label: ID", or
+// as the ID alone when labeled is false (an icon then names the service).
+#let label-text(label, id, labeled) = if labeled { label + ": " + id } else { id }
+#let labeled-item(label, id, url, labeled: true) = link(url, label-text(label, id, labeled))
 
 // A Google Scholar profile: the user ID, or the profile address containing user=ID.
-#let google-scholar-item(value) = {
+#let google-scholar-item(value, labeled: true) = {
   if value == "" { return none }
   let id = if value.contains("user=") { value.split("user=").at(1).split("&").first() } else { value }
-  labeled-item("Google Scholar", id, "https://scholar.google.com/citations?user=" + id)
+  labeled-item("Google Scholar", id, "https://scholar.google.com/citations?user=" + id, labeled: labeled)
 }
 
 // A Threema ID, or its threema.id address.
-#let threema-item(value) = {
+#let threema-item(value, labeled: true) = {
   if value == "" { return none }
   let id = strip-scheme(value)
   if lower(id).starts-with("threema.id/") { id = id.slice("threema.id/".len()) }
-  labeled-item("Threema", id, "https://threema.id/" + id)
+  labeled-item("Threema", id, "https://threema.id/" + id, labeled: labeled)
 }
 
 // A Signal or Discord username, shown as plain text. Neither link can be built
-// from the username, so a link can be passed along: ("name", "https://...").
-#let messenger-item(label, value) = {
+// from the username, so a link can be passed along: ("name", "https://..."),
+// and the username shows with the link behind it.
+#let messenger-item(label, value, labeled: true) = {
   if value == "" { return none }
   if type(value) == array {
     assert(
       value.len() == 2 and value.all(part => type(part) == str),
       message: lower(label) + " must be a username or (username, link), got: " + repr(value),
     )
-    labeled-item(label, value.at(0), value.at(1))
+    labeled-item(label, value.at(0), value.at(1), labeled: labeled)
   } else {
-    label + ": " + value
+    label-text(label, value, labeled)
   }
 }
 
 // The icon of a contact field, followed by a small gap.
-// The icons in assets/icons/ are Font Awesome Free (CC BY 4.0), drawn in the
-// given color; ORCID keeps its official icon; none leaves the slot empty.
+// The icons in assets/icons/ (Font Awesome Free, CC BY 4.0, and dblp from
+// Simple Icons, CC0) are drawn in the given color.
 #let contact-icon(name, color) = {
-  let icon = if name == "orcid" {
-    image("assets/orcid.svg", height: 0.8em, alt: "ORCID iD")
-  } else {
-    let svg = read("assets/icons/" + name + ".svg").replace("currentColor", color.to-hex())
-    image(bytes(svg), format: "svg", height: 0.8em, alt: name)
-  }
-  [#box(baseline: 0.1em, icon)#h(0.35em)]
+  let svg = read("assets/icons/" + name + ".svg").replace("currentColor", color.to-hex())
+  [#box(baseline: 0.1em, image(bytes(svg), format: "svg", height: 0.8em, alt: name))#h(0.35em)]
 }
 
 #let resume(
@@ -151,8 +149,9 @@
   accent-color: "#000000",
   // "" keeps links in accent-color.
   link-color: "",
-  // Puts an icon before each contact item (Font Awesome Free, see the README)
-  contact-icons: false,
+  // An icon before each contact item (see the README). Without icons, items
+  // that don't show an address get a label instead, e.g. "Signal: stuxf".
+  contact-icons: true,
   font: "New Computer Modern",
   paper: "us-letter",
   // A length for all sides, or a dictionary like (x: 0.6in, y: 0.5in)
@@ -221,7 +220,9 @@
     }
   }
 
-  // Each contact item with the name of its icon.
+  // Each contact item with the name of its icon. Without icons, labels name the
+  // services whose text doesn't.
+  let labeled = not contact-icons
   let items = (
     ("pronouns", contact-item(pronouns)),
     ("phone", contact-item(phone, link-type: "tel:")),
@@ -237,19 +238,19 @@
     ("mastodon", mastodon-item(mastodon)),
     ("bluesky", bluesky-item(bluesky)),
     ("matrix", matrix-item(matrix)),
-    ("signal", messenger-item("Signal", signal)),
-    ("threema", threema-item(threema)),
-    ("discord", messenger-item("Discord", discord)),
+    ("signal", messenger-item("Signal", signal, labeled: labeled)),
+    ("threema", threema-item(threema, labeled: labeled)),
+    ("discord", messenger-item("Discord", discord, labeled: labeled)),
     ("personal-site", web-link(personal-site)),
-    ("google-scholar", google-scholar-item(google-scholar)),
+    ("google-scholar", google-scholar-item(google-scholar, labeled: labeled)),
     ("researchgate", profile-item(researchgate, "researchgate.net/profile/")),
-    (none, profile-item(dblp, "dblp.org/pid/")),
+    ("dblp", profile-item(dblp, "dblp.org/pid/")),
     (
       "orcid",
       profile-item(
         orcid,
         "orcid.org/",
-        // With contact-icons, the ORCID icon sits in the icon slot instead.
+        // Without icons, the official ORCID iD icon goes before the address.
         prefix: if not contact-icons {
           box(baseline: -0.08em, image("assets/orcid.svg", height: 1em, alt: "ORCID iD"))
         },
@@ -258,7 +259,7 @@
   )
     .filter(((name, item)) => item != none)
     .map(((name, item)) => {
-      if not contact-icons or name == none {
+      if not contact-icons {
         item
       } else {
         [#contact-icon(name, rgb(if link-color == "" { accent-color } else { link-color }))#item]

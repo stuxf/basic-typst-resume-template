@@ -1,5 +1,5 @@
 Link Color Example
-someone@example.org | github.com/example
+  someone@example.org |  github.com/example
 
 Projects
 Example Project  example.org

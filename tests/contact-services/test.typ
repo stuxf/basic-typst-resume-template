@@ -1,8 +1,9 @@
 #import "../../src/lib.typ": *
 
-// Every contact field set, in the default order.
+// Every contact field set, in the default order, without icons.
 #show: resume.with(
   author: "Contact Services Example",
+  contact-icons: false,
   pronouns: "they/them",
   phone: "+49 30 1234567",
   location: "Berlin, Germany",

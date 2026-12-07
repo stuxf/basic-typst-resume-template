@@ -22,6 +22,9 @@
   phone: phone,
   personal-site: personal-site,
   // More contact fields (gitlab, mastodon, orcid, …) are listed in the package README.
+  // Each contact item has an icon. Set this to false for no icons; labels such
+  // as "Signal: name" then name the services instead.
+  contact-icons: true,
   accent-color: "#26428b",
   link-color: "#26428b",
   font: "New Computer Modern",

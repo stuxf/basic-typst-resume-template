@@ -1,5 +1,5 @@
 Margin Example
-someone@example.org
+  someone@example.org
 
 Experience
 Engineer  2024
