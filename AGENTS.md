@@ -59,7 +59,24 @@ Packaging (`scripts/package`) copies the working tree minus typst.toml's `exclud
 
 On a version bump, update all of these together: `typst.toml` `version`, the import in `template/main.typ`, the README version line and Quick Start import, and a CHANGELOG.md `## [v<version>]` section. Then run `just assets`, so the thumbnail and README examples show the released template. Between releases, `assets.yml` re-renders them after every push to main that touches `src/`, `template/` or typst.toml, and collects the results in one open PR (`chore/refresh-example-assets`). Merge that PR instead of running `just assets` when it's open. Don't commit re-rendered assets in feature branches. Pushing a `v*` tag runs `release.yml`, which checks that the tag matches typst.toml.
 
-Commits follow Conventional Commits (enforced by the prek commit-msg hook), because git-cliff generates CHANGELOG.md from them. `.cliffignore` lists older upstream commits that git-cliff must skip. The hand-written `[Unreleased]` notes predate this and get folded into the first generated release. The fork will publish under its own name later. Until then, the package name and version stay as they are.
+git-cliff generates CHANGELOG.md from the commit messages (see "Commit messages"). `.cliffignore` lists older upstream commits that git-cliff must skip. The hand-written `[Unreleased]` notes predate this and get folded into the first generated release. The fork will publish under its own name later. Until then, the package name and version stay as they are.
+
+## Commit messages
+
+Commits follow Conventional Commits. The prek commit-msg hook checks only the format, so choose the type yourself: before every commit, walk this list against the diff and take the first match.
+
+1. `fix`: corrects broken behaviour anywhere, in the package or in the tooling (a script, workflow or hook that misbehaved). Broken means `fix`, whichever folder it's in.
+2. `feat`: a new capability for package users (a parameter, function or layout).
+3. `refactor`, `perf`, `style`: package code changes that keep the output the same.
+4. `test`: tests and reference images only.
+5. `docs`: README, AGENTS.md, skills, code comments, re-rendered example assets.
+6. `build`: packaging and release machinery (`scripts/`, typst.toml, Justfile, hook and tool pins).
+7. `ci`: `.github/workflows/`.
+8. `chore`: maintenance nothing above covers (editor and git config).
+
+Mark a breaking change to the package API with `!` (`feat!:`). Scope tooling changes with the tool's name (`fix(assets):`), so package users can tell them apart in the changelog. A commit that needs two types is two commits.
+
+The type decides where package users read about the change. git-cliff gives feat, fix, docs, refactor, perf, style and test their own changelog sections and collects build, ci and chore under Miscellaneous Tasks.
 
 ## External docs
 
