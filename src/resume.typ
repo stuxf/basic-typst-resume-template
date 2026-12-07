@@ -151,10 +151,6 @@
     message: "header must be \"horizontal\" or \"vertical\", got: " + repr(header),
   )
   assert(
-    profile-image == none or header == "vertical",
-    message: "profile-image requires header: \"vertical\"",
-  )
-  assert(
     profile-image == none or type(profile-image) == bytes,
     message: "profile-image must be bytes, e.g. read(\"your-photo.jpg\", encoding: none)",
   )
@@ -245,7 +241,7 @@
     ),
   )
 
-  if header == "horizontal" {
+  let author-block = if header == "horizontal" {
     // Level 1 Heading
     [= #(author)]
     // Personal Info — the job title (if any) is folded into the same
@@ -263,8 +259,7 @@
       ],
     )
   } else {
-    // Vertical case: name/contact info on the left, an optional profile
-    // photo on the right.
+    // Vertical case: name, job title and contact info stacked.
     // The job title is folded into the same line-broken text flow as the
     // contact info below (rather than being a heading) so the gap after it
     // matches the gap between contact info lines instead of using heading
@@ -273,33 +268,39 @@
       text(weight: 700, size: 1.2em, fill: rgb(accent-color))[#jobtitle]
     }
     let lines = (jobtitle-line, ..items).filter(x => x != none)
-
-    let author-block = [
+    [
       = #(author)
       #lines.join("\n")
     ]
+  }
 
-    if profile-image != none {
-      context {
-        // Match the photo's height to the text block next to it.
-        let photo-size = measure(author-block).height
-        grid(
-          columns: (1fr, photo-size),
-          column-gutter: 25pt,
-          author-block,
-          box(
-            width: photo-size,
-            height: photo-size,
-            radius: photo-size / 2,
-            clip: true,
-            stroke: 1pt + rgb(accent-color),
-            image(profile-image, width: photo-size, height: photo-size, fit: "cover"),
-          ),
-        )
+  // An optional profile photo to the right of the header, as high as the text
+  // next to it.
+  if profile-image != none {
+    layout(size => {
+      let gutter = 25pt
+      // The text column narrows by the photo's width, which can wrap the text
+      // and make it higher, so settle the size in a few passes.
+      let photo-size = measure(author-block, width: size.width - gutter).height
+      for _ in range(3) {
+        photo-size = measure(author-block, width: size.width - gutter - photo-size).height
       }
-    } else {
-      author-block
-    }
+      grid(
+        columns: (1fr, photo-size),
+        column-gutter: gutter,
+        author-block,
+        box(
+          width: photo-size,
+          height: photo-size,
+          radius: photo-size / 2,
+          clip: true,
+          stroke: 1pt + rgb(accent-color),
+          image(profile-image, width: photo-size, height: photo-size, fit: "cover"),
+        ),
+      )
+    })
+  } else {
+    author-block
   }
 
   // Main body.
