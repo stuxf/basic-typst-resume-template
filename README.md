@@ -156,6 +156,22 @@ and each further `role` gets its own title, dates and bullets.
 - Built the billing service
 ```
 
+## Publications
+
+Typst's built-in bibliography lists publications from a BibTeX file, e.g. one
+exported from Zotero or Google Scholar. `full: true` shows every entry, not
+only cited ones, and a show rule puts your own name in bold:
+
+```typst
+== Publications
+
+#show "S. Xu": strong
+#bibliography("publications.bib", full: true, title: none, style: "ieee")
+```
+
+`style` takes any [built-in citation style](https://typst.app/docs/reference/model/bibliography/#parameters-style)
+(e.g. `"apa"`, `"chicago-author-date"`) or a CSL file.
+
 ## Profile Photo Header
 
 `profile-image` adds a circular photo to the right of the header, as high as
