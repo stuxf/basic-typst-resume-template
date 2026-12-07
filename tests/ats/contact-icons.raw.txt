@@ -1,25 +1,9 @@
 Contact Icons Example
-they/them |
-+49 30 1234567 |
-Berlin, Germany |
-German |
-someone@example.org |
-github.com/example |
-gitlab.com/example |
-codeberg.org/example |
-git.example.org/example |
-linkedin.com/in/example |
-@example@mastodon.social |
-@example.bsky.social |
-@example:matrix.org |
-example.01 |
-ABCD1234 |
-example |
-example.org |
-AbC123xyz |
-researchgate.net/profile/Example-Person |
-dblp.org/pid/e/Example |
-orcid.org/0000-0002-1825-0097
+they/them | +49 30 1234567 | Berlin, Germany | German | someone@example.org | github.com/example
+| gitlab.com/example | codeberg.org/example | git.example.org/example | linkedin.com/in/example
+| @example@mastodon.social | @example.bsky.social | @example:matrix.org | example.01 | ABCD1234
+| example | example.org | AbC123xyz | researchgate.net/profile/Example-Person | dblp.org/pid/e/Example
+| orcid.org/0000-0002-1825-0097
 
 Experience
 Engineer

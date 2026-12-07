@@ -106,12 +106,46 @@
   }
 }
 
-// The icon of a contact field, followed by a small gap.
-// The icons in assets/icons/ (Font Awesome Free, CC BY 4.0, and dblp from
-// Simple Icons, CC0) are drawn in the given color.
-#let contact-icon(name, color) = {
+// With icons, contact items are separated by a drawn bar with contact-gap on
+// each side, instead of the text "|".
+#let contact-gap = 0.5em
+#let contact-bar = 0.04em
+#let contact-separator = context [#h(contact-gap)#box(
+    baseline: 0.25em,
+    width: contact-bar,
+    height: 1em,
+    fill: text.fill,
+  )#h(contact-gap)#text(spacing: 0%)[ ]]
+
+// The icon of a contact field, followed by a small gap. The icons in
+// assets/icons/ (Font Awesome Free, CC BY 4.0, and dblp from Simple Icons, CC0)
+// are drawn in the given color.
+//
+// After a separator, an invisible text "|" sits in the middle of the gap
+// between the two items' text. PDF text extraction (pdftotext, pdfminer) starts
+// a new block at a gap of about 1em, and the icon leaves a wider one, so
+// without it an ATS would read each item as a block of its own, out of order.
+// With it, the text reads "a | b", as on a resume without icons. Each half of
+// the gap is (2 * contact-gap + contact-bar + 0.8em + 0.3em - the "|") / 2,
+// about 0.93em, so contact-gap can't grow past 0.5em.
+#let contact-icon(name, color, separator: true) = {
   let svg = read("assets/icons/" + name + ".svg").replace("currentColor", color.to-hex())
-  [#box(baseline: 0.1em, image(bytes(svg), format: "svg", height: 0.8em, alt: name))#h(0.35em)]
+  // Every icon fits a 0.8em square, so the gaps stay within the budget below.
+  let icon = box(
+    baseline: 0.1em,
+    width: 0.8em,
+    height: 0.8em,
+    image(bytes(svg), format: "svg", width: 100%, height: 100%, fit: "contain", alt: name),
+  )
+  let after = 0.3em
+  if not separator { return [#icon#h(after)] }
+  context {
+    let pipe = text(fill: rgb(0, 0, 0, 0))[|]
+    let (icon-width, pipe-width) = (measure(icon).width, measure(pipe).width)
+    let before = 2 * contact-gap + contact-bar
+    let shift = (before + icon-width + after - pipe-width) / 2 - before
+    [#h(shift)#pipe#h(-shift - pipe-width)#icon#h(after)]
+  }
 }
 
 #let resume(
@@ -246,11 +280,13 @@
     ),
   )
     .filter(((name, item)) => item != none)
-    .map(((name, item)) => {
+    .enumerate()
+    .map(((i, (name, item))) => {
       if not contact-icons {
         item
       } else {
-        [#contact-icon(name, rgb(if link-color == "" { accent-color } else { link-color }))#item]
+        let color = rgb(if link-color == "" { accent-color } else { link-color })
+        [#contact-icon(name, color, separator: i > 0)#item]
       }
     })
 
@@ -265,9 +301,14 @@
           #text(weight: 700, size: 1.2em, fill: rgb(accent-color))[#jobtitle] \
         ]
         #{
-          // The space before each separator doesn't break, so a wrapped
-          // line ends with "|" instead of starting with it.
-          items.filter(x => x != none).map(box).join("\u{a0}\u{a0}|  ")
+          // A line can break only after a separator, so a wrapped line ends
+          // with "|" (or the bar) instead of starting with it.
+          let shown = items.map(box)
+          if contact-icons {
+            shown.join(contact-separator)
+          } else {
+            shown.join("\u{a0}\u{a0}|  ")
+          }
         }
       ],
     )

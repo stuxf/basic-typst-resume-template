@@ -124,8 +124,13 @@ links, which stay behind the text. Signal and Discord links can't be built from
 a username: pass the name and the link from the app as a pair.
 
 `contact-icons: false` leaves out the icons. Signal, Threema, Discord and Google
-Scholar then get a label, e.g. "Signal: stuxf.01". The icons are images, so either way they add no text that an ATS would
-have to read.
+Scholar then get a label, e.g. "Signal: stuxf.01".
+
+The icons are images, so they add no text that an ATS would have to read, and
+the PDF's text reads the same with and without them: "+1 (xxx) xxx-xxxx |
+San Diego, CA | …", in order. For that, the bar between items is drawn, and the
+text "|" sits invisibly beside the icon. Without it, the gap an icon leaves
+would make text extraction split the contact line into separate blocks.
 
 ## Several Degrees or Roles at One Place
 

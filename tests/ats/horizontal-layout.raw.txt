@@ -1,15 +1,6 @@
 Stephen Xu
 Software Engineer
-+1 (xxx) xxx-xxxx |
-stuxf.dev
-
-San Diego, CA |
-
-stxu@hmc.edu |
-
-github.com/stuxf |
-
-linkedin.com/in/stuxf |
++1 (xxx) xxx-xxxx | San Diego, CA | stxu@hmc.edu | github.com/stuxf | linkedin.com/in/stuxf | stuxf.dev
 
 Education
 Harvey Mudd College
@@ -70,6 +61,4 @@ Skills and Awards
 • Programming Languages: JavaScript, Python, C/C++, HTML/CSS, Java, Bash, R, Flutter, Dart
 • Technologies: React, Astro, Svelte, Tailwind CSS, Git, UNIX, Docker, Caddy, NGINX, Google Cloud Platform
 • Awards: 1st CorCTF 2024 ($1337), 3rd PicoCTF 2023 ($1000), 1st BCACTF 2023 ($500)
-
-
 • Interests: Classical Literature, Creative Writing, Tetris
