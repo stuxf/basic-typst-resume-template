@@ -12,6 +12,12 @@ Usage: scripts/ats [--update]
 Trailing spaces are dropped and runs of two or more spaces become two, so
 poppler versions that pad columns differently give the same snapshot, while
 the text, its order and its line breaks are compared exactly.
+
+Two checks run on every PDF regardless of the snapshots:
+- the extracted text has no private-use, unassigned or ligature characters
+  (an ATS can't match "ﬁ" against "fi", or an icon font's glyph against anything);
+- pdffonts reports every font as embedded and with a Unicode map, without
+  which text extraction garbles characters.
 """
 
 import difflib
@@ -23,11 +29,34 @@ import subprocess
 import sys
 import tempfile
 import tomllib
+import unicodedata
 
 
 ROOT = Path(__file__).resolve().parent.parent
 SNAPSHOTS = ROOT / "tests" / "ats"
 MODES = {"raw": [], "layout": ["-layout"]}
+
+
+def odd_characters(text: str) -> list[str]:
+    """Characters an ATS can't read: private-use, unassigned, surrogate, or a ligature."""
+    return sorted({
+        f"U+{ord(char):04X}" for char in text
+        if unicodedata.category(char) in ("Co", "Cn", "Cs") or 0xFB00 <= ord(char) <= 0xFB4F
+    })
+
+
+def font_problems(pdf: Path) -> list[str]:
+    """Fonts that pdffonts reports as not embedded or without a Unicode map."""
+    rows = subprocess.run(["pdffonts", str(pdf)], check=True, capture_output=True, text=True).stdout.splitlines()[2:]
+    problems = []
+    for row in rows:
+        fields = row.split()
+        embedded, unicode = fields[-5], fields[-3]
+        if embedded != "yes":
+            problems.append(f"{fields[0]} is not embedded")
+        if unicode != "yes":
+            problems.append(f"{fields[0]} has no Unicode map")
+    return problems
 
 
 def normalize(text: str) -> str:
@@ -42,8 +71,9 @@ def main() -> None:
     compiler = os.environ.get("TYPST", "typst")
     manifest = tomllib.loads((ROOT / "typst.toml").read_text(encoding="utf-8"))
     package, template = manifest["package"], manifest["template"]
-    if not shutil.which("pdftotext"):
-        raise ValueError("pdftotext not found: install poppler (brew install poppler, apt install poppler-utils)")
+    for tool in ("pdftotext", "pdffonts"):
+        if not shutil.which(tool):
+            raise ValueError(f"{tool} not found: install poppler (brew install poppler, apt install poppler-utils)")
 
     with tempfile.TemporaryDirectory(prefix="typst-ats-") as temporary:
         temporary = Path(temporary)
@@ -69,11 +99,15 @@ def main() -> None:
             )
             if result.returncode:
                 raise ValueError(f"compiling {name} failed:\n{result.stderr}")
+            for problem in font_problems(pdf):
+                failures.append(f"{name}: {problem}")
             for mode, options in MODES.items():
                 extracted = subprocess.run(
                     ["pdftotext", "-enc", "UTF-8", *options, str(pdf), "-"],
                     check=True, capture_output=True, text=True,
                 ).stdout
+                if mode == "raw" and (odd := odd_characters(extracted)):
+                    failures.append(f"{name}: unreadable characters {', '.join(odd)}")
                 actual = normalize(extracted)
                 snapshot = SNAPSHOTS / f"{name}.{mode}.txt"
                 if update:
@@ -82,12 +116,14 @@ def main() -> None:
                     continue
                 expected = snapshot.read_text(encoding="utf-8") if snapshot.exists() else ""
                 if actual != expected:
-                    failures.append(snapshot.relative_to(ROOT))
+                    failures.append(f"{snapshot.relative_to(ROOT)} differs")
                     sys.stdout.writelines(difflib.unified_diff(
                         expected.splitlines(keepends=True), actual.splitlines(keepends=True),
                         str(snapshot.relative_to(ROOT)), "pdftotext output",
                     ))
 
+        if update and failures:
+            sys.exit("ATS checks failed:\n" + "\n".join(failures))
         if update:
             stale = {path for path in SNAPSHOTS.glob("*.txt")} - {
                 SNAPSHOTS / f"{name}.{mode}.txt" for name in targets for mode in MODES
@@ -96,9 +132,12 @@ def main() -> None:
                 path.unlink()
             print(f"Updated {len(targets) * len(MODES)} ATS snapshots in {SNAPSHOTS.relative_to(ROOT)}")
         elif failures:
-            sys.exit(f"ATS text differs from {len(failures)} snapshot(s). If the change is intended, run `just ats-update`.")
+            sys.exit(
+                "ATS checks failed:\n" + "\n".join(failures)
+                + "\nIf a snapshot change is intended, run `just ats-update`."
+            )
         else:
-            print(f"ATS text matches all {len(targets) * len(MODES)} snapshots")
+            print(f"ATS text matches all {len(targets) * len(MODES)} snapshots; fonts and characters are readable")
 
 
 if __name__ == "__main__":
