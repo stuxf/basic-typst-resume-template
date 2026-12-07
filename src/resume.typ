@@ -258,7 +258,7 @@
           #text(weight: 700, size: 1.2em, fill: rgb(accent-color))[#jobtitle] \
         ]
         #{
-          items.filter(x => x != none).join("  |  ")
+          items.filter(x => x != none).map(box).join("  |  ")
         }
       ],
     )
