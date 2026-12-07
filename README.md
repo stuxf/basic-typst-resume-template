@@ -48,11 +48,9 @@ A barebones resume looks like this, which you can use to get started.
   margin: 0.5in,
   author-position: left,
   personal-info-position: left,
-  // Uncomment the lines below for a European-style CV header: your name,
-  // job title and contact info on the left, with a circular profile photo
-  // on the right.
+  // Uncomment the lines below for a job title below your name and a circular
+  // profile photo to the right of the header, as is common for European CVs.
   // jobtitle: "Software Engineer",
-  // header: "vertical",
   // profile-image: read("profile.jpg", encoding: none),
 )
 
@@ -179,15 +177,12 @@ only cited ones, and a show rule puts your own name in bold:
 ## Profile Photo Header
 
 `profile-image` adds a circular photo to the right of the header, as high as
-the text next to it. It works with both headers: `header: "vertical"` stacks
-name, job title and one contact item per line, as is common for European CVs;
-the default `header: "horizontal"` keeps the contact info on one line.
+the text next to it.
 
 ```typst
 #show: resume.with(
   author: name,
   jobtitle: "Software Engineer",
-  header: "vertical",
   profile-image: read("profile.jpg", encoding: none),
   // ... the rest of your options
 )
@@ -195,7 +190,7 @@ the default `header: "horizontal"` keeps the contact info on one line.
 
 `profile-image` defaults to `none` (no photo).
 
-![Example resume with the vertical header and a profile photo](./example-resume-photo.svg)
+![Example resume with a job title and a profile photo](./example-resume-photo.svg)
 
 ## License
 

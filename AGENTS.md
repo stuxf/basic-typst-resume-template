@@ -11,7 +11,7 @@ A Typst package (`basic-resume`, see `typst.toml`) that provides an ATS-friendly
 This repo (`origin` = Lxxrs/basic-typst-resume-template) builds on two others:
 
 - **`upstream` = [stuxf/basic-typst-resume-template](https://github.com/stuxf/basic-typst-resume-template).** The fork follows it as closely as possible and merges it in rather than rebasing.
-- **`fork` = [joelfischerr/basic-typst-resume-template](https://github.com/joelfischerr/basic-typst-resume-template).** Selected commits get cherry-picked. Taken: the auto-formatter pass, the en dash for date ranges, the vertical header with `profile-image` and `nationality`, the spaced en dash. Not taken: "Prepare for standalone package", "Update to v0.2.11".
+- **`fork` = [joelfischerr/basic-typst-resume-template](https://github.com/joelfischerr/basic-typst-resume-template).** Selected commits get cherry-picked. Taken: the auto-formatter pass, the en dash for date ranges, the vertical header with `profile-image` and `nationality` (the vertical header was later removed; `profile-image` now goes beside the horizontal header), the spaced en dash. Not taken: "Prepare for standalone package", "Update to v0.2.11".
 - **Unmerged upstream PRs** get ported selectively. Taken: #40 (en dash, through joelfischerr's commits), #46 (`link-color`; the fork defaults it to `""`, which falls back to `accent-color`, where #46 defaults to blue), #45 (contact fields and username shortcuts only, rebuilt without `scienceicons`; icons are planned as bundled SVGs, see fork issue #15).
 
 These Taken / Not taken lists are the record of what the fork already contains. Commit IDs change on cherry-pick, so git alone can't tell. To sync or port anything, use the `sync-upstream` skill (`skills/sync-upstream/`).
@@ -38,7 +38,7 @@ Keep fork-specific changes additive and in upstream's style and parameter conven
 - `src/lib.typ` is the package entrypoint. It only re-exports a named list from `src/resume.typ`. **A new public function must be added to that import list**, or package users can't see it.
 - `src/resume.typ` holds everything:
   - `resume(...)` is the `#show: resume.with(...)` template. It sets page and text, builds the header, and styles `==` headings (small caps + rule). The level-1 heading is the author name.
-  - Two header modes. `horizontal`: name, then one `|`-joined contact line. `vertical`: name, job title, and contacts stacked one per line, plus an optional photo sized via `measure()` to match the text block's height. Assertions enforce that `profile-image` is `bytes` and only used with `header: "vertical"`.
+  - The header: name, an optional job title, then one `|`-joined contact line, plus an optional circular photo on the right, sized via `measure()` to match the text block's height. An assertion enforces that `profile-image` is `bytes`.
   - `contact-item` renders each optional contact field. An empty string `""` means "omit". Every optional parameter in this package uses the `""`-means-absent convention, not `none` (except `profile-image`).
   - `web-url` prefixes `https://` unless the value already has a scheme. It is used for github/linkedin/site/project/certificate URLs.
   - `dates-helper` joins dates with `$dash.en$` plus spaces. Text ligatures are disabled for ATS parsing, so `--` would not become a dash. If `start-date` is omitted, it shows only `end-date`.

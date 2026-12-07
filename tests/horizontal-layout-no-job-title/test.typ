@@ -11,7 +11,6 @@
 
 #show: resume.with(
   author: name,
-  header: "horizontal",
   location: location,
   email: email,
   github: github,

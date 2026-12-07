@@ -1,9 +1,8 @@
 #import "../../src/lib.typ": *
 
-// contact-icons with the vertical header: each item gets its icon in the link color.
+// contact-icons: each item gets its icon in the link color.
 #show: resume.with(
   author: "Contact Icons Example",
-  header: "vertical",
   contact-icons: true,
   accent-color: "#26428b",
   pronouns: "they/them",

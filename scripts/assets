@@ -5,8 +5,8 @@ Writes to the repository root:
 - thumbnail.png: the Typst Universe preview. Universe accepts only PNG or
   lossless WebP, so it stays a PNG, rendered at Universe's recommended 250 PPI.
 - example-resume.pdf and example-resume.svg: the template as initialized.
-- example-resume-photo.svg: the same template with its commented-out photo
-  header lines (jobtitle, header, profile-image) switched on.
+- example-resume-photo.svg: the same template with its commented-out
+  jobtitle and profile-image lines switched on.
 
 The output is reproducible. The PDF creation date is the commit that last
 changed the package version in typst.toml, so it moves only with a release:
@@ -24,7 +24,7 @@ import tomllib
 
 
 ROOT = Path(__file__).resolve().parent.parent
-PHOTO_LINES = re.compile(r"^(\s*)// ((?:jobtitle|header|profile-image):)", re.MULTILINE)
+PHOTO_LINES = re.compile(r"^(\s*)// ((?:jobtitle|profile-image):)", re.MULTILINE)
 
 
 def version_timestamp() -> str:
@@ -53,8 +53,8 @@ def main() -> None:
         entrypoint = project / template["entrypoint"]
 
         photo, count = PHOTO_LINES.subn(r"\1\2", entrypoint.read_text(encoding="utf-8"))
-        if count != 3:
-            raise ValueError(f"expected 3 commented photo-header lines in the template, found {count}")
+        if count != 2:
+            raise ValueError(f"expected 2 commented photo-header lines in the template, found {count}")
         photo_entrypoint = project / "photo.typ"
         photo_entrypoint.write_text(photo, encoding="utf-8")
 

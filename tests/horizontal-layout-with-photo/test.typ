@@ -12,7 +12,6 @@
 #show: resume.with(
   author: name,
   jobtitle: "Software Engineer",
-  header: "horizontal",
   profile-image: read("/template/profile.jpg", encoding: none),
   location: location,
   email: email,

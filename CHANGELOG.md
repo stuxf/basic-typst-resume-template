@@ -7,7 +7,7 @@
 <!-- Hand-written: fork changes from before Conventional Commits. Fold these into the first release that `just changelog-release` generates. -->
 
 - Fix em vs. en dashes [PR#40](https://github.com/stuxf/basic-typst-resume-template/pull/40)
-- Add option vertical personal info and profile photo
+- Add an optional profile photo
 - Add optional nationality text to personal info
 
 ## [v0.2.10](https://github.com/stuxf/basic-typst-resume-template/releases/tag/v0.2.10)

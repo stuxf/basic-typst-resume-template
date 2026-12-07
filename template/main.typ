@@ -30,11 +30,9 @@
   margin: 0.5in,
   author-position: left,
   personal-info-position: left,
-  // Uncomment the lines below for a European-style CV header: your name,
-  // job title and contact info on the left, with a circular profile photo
-  // on the right.
+  // Uncomment the lines below for a job title below your name and a circular
+  // profile photo to the right of the header, as is common for European CVs.
   // jobtitle: "Software Engineer",
-  // header: "vertical",
   // profile-image: read("profile.jpg", encoding: none),
 )
 

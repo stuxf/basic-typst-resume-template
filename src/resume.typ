@@ -104,17 +104,17 @@
   }
 }
 
-// The icon of a contact field, in a fixed-width slot so stacked items line up.
+// The icon of a contact field, followed by a small gap.
 // The icons in assets/icons/ are Font Awesome Free (CC BY 4.0), drawn in the
 // given color; ORCID keeps its official icon; none leaves the slot empty.
 #let contact-icon(name, color) = {
   let icon = if name == "orcid" {
     image("assets/orcid.svg", height: 0.8em, alt: "ORCID iD")
-  } else if name != none {
+  } else {
     let svg = read("assets/icons/" + name + ".svg").replace("currentColor", color.to-hex())
     image(bytes(svg), format: "svg", height: 0.8em, alt: name)
   }
-  box(width: 1.25em, align(center, box(baseline: 0.1em, icon)))
+  [#box(baseline: 0.1em, icon)#h(0.35em)]
 }
 
 #let resume(
@@ -158,15 +158,10 @@
   author-font-size: 20pt,
   font-size: 10pt,
   lang: "en",
-  header: "horizontal",
   // Pass `read("your-photo.jpg", encoding: none)` (or `none`).
   profile-image: none,
   body,
 ) = {
-  assert(
-    header in ("horizontal", "vertical"),
-    message: "header must be \"horizontal\" or \"vertical\", got: " + repr(header),
-  )
   assert(
     profile-image == none or type(profile-image) == bytes,
     message: "profile-image must be bytes, e.g. read(\"your-photo.jpg\", encoding: none)",
@@ -266,22 +261,18 @@
   )
     .filter(((name, item)) => item != none)
     .map(((name, item)) => {
-      // Without an icon, the vertical header keeps an empty slot so the items
-      // stay aligned; the horizontal one needs none.
-      if not contact-icons or (name == none and header == "horizontal") {
+      if not contact-icons or name == none {
         item
       } else {
         [#contact-icon(name, rgb(if link-color == "" { accent-color } else { link-color }))#item]
       }
     })
 
-  let author-block = if header == "horizontal" {
+  let author-block = {
     // Level 1 Heading
     [= #(author)]
-    // Personal Info — the job title (if any) is folded into the same
-    // block as the contact line, so the gap between them matches the
-    // line spacing used in the vertical header. No extra top padding, so
-    // the gap after the name also matches the vertical header.
+    // Personal Info, with the job title (if any) on the line above it. No
+    // extra top padding, so the gap after the name stays small.
     pad(
       align(personal-info-position)[
         #if jobtitle != "" [
@@ -294,20 +285,6 @@
         }
       ],
     )
-  } else {
-    // Vertical case: name, job title and contact info stacked.
-    // The job title is folded into the same line-broken text flow as the
-    // contact info below (rather than being a heading) so the gap after it
-    // matches the gap between contact info lines instead of using heading
-    // block spacing.
-    let jobtitle-line = if jobtitle != "" {
-      text(weight: 700, size: 1.2em, fill: rgb(accent-color))[#jobtitle]
-    }
-    let lines = (jobtitle-line, ..items).filter(x => x != none)
-    [
-      = #(author)
-      #lines.join("\n")
-    ]
   }
 
   // An optional profile photo to the right of the header, as high as the text
