@@ -247,14 +247,7 @@
     ("dblp", profile-item(dblp, "dblp.org/pid/")),
     (
       "orcid",
-      profile-item(
-        orcid,
-        "orcid.org/",
-        // Without icons, the official ORCID iD icon goes before the address.
-        prefix: if not contact-icons {
-          box(baseline: -0.08em, image("assets/orcid.svg", height: 1em, alt: "ORCID iD"))
-        },
-      ),
+      profile-item(orcid, "orcid.org/"),
     ),
   )
     .filter(((name, item)) => item != none)

@@ -42,7 +42,7 @@ Keep fork-specific changes additive and in upstream's style and parameter conven
   - `contact-item` renders each optional contact field. An empty string `""` means "omit". Every optional parameter in this package uses the `""`-means-absent convention, not `none` (except `profile-image`).
   - `web-url` prefixes `https://` unless the value already has a scheme. It is used for github/linkedin/site/project/certificate URLs.
   - `dates-helper` joins dates with `$dash.en$` plus spaces. Text ligatures are disabled for ATS parsing, so `--` would not become a dash. If `start-date` is omitted, it shows only `end-date`.
-- `src/assets/orcid.svg` is the bundled CC0 ORCID icon (it replaced the `scienceicons` dependency). The package has no external dependencies; keep it that way.
+- `src/assets/icons/` holds the contact icons as SVG files (Font Awesome Free, and dblp from Simple Icons), drawn in the link color. They replaced the `scienceicons` dependency. The package has no external dependencies; keep it that way.
 - `template/main.typ` is the starter that `typst init` copies. It imports `@preview/basic-resume:<version>` (not a relative path), and `scripts/check` fails if that version doesn't match typst.toml.
 
 ## Tests (Tytanic, `tests/<name>/test.typ`)

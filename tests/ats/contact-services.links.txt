@@ -17,4 +17,3 @@ Page  Type  URL
   1  Annotation  https://researchgate.net/profile/Example-Person
   1  Annotation  https://dblp.org/pid/e/Example
   1  Annotation  https://orcid.org/0000-0002-1825-0097
-  1  Annotation  https://orcid.org/0000-0002-1825-0097

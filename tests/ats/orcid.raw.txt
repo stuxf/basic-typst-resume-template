@@ -1,7 +1,5 @@
 ORCID Example
-researcher@example.org |
-
-orcid.org/0000-0002-1825-0097
+researcher@example.org | orcid.org/0000-0002-1825-0097
 
 Research
 Researcher

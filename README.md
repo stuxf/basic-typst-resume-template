@@ -124,8 +124,7 @@ links, which stay behind the text. Signal and Discord links can't be built from
 a username: pass the name and the link from the app as a pair.
 
 `contact-icons: false` leaves out the icons. Signal, Threema, Discord and Google
-Scholar then get a label, e.g. "Signal: stuxf.01", and ORCID gets its official
-iD icon. The icons are images, so either way they add no text that an ATS would
+Scholar then get a label, e.g. "Signal: stuxf.01". The icons are images, so either way they add no text that an ATS would
 have to read.
 
 ## Several Degrees or Roles at One Place
@@ -203,6 +202,4 @@ The package is released under the [Unlicense](LICENSE), except for these bundled
   Fonticons, Inc., licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
   ([Font Awesome Free license](https://fontawesome.com/license/free)). Each file keeps its attribution comment.
 - `src/assets/icons/dblp.svg`: the dblp icon from [Simple Icons](https://simpleicons.org), under
-  [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
-- `src/assets/orcid.svg`: the ORCID iD icon, provided by ORCID under
   [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
