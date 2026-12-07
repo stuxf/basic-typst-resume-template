@@ -4,5 +4,6 @@
  */
 
 #import "./resume.typ": (
-  certificates, dates-helper, edu, extracurriculars, generic-one-by-two, generic-two-by-two, project, resume, work,
+  certificates, dates-helper, degree, edu, extracurriculars, generic-one-by-two, generic-two-by-two, project, resume,
+  role, work,
 )

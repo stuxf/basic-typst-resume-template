@@ -226,6 +226,11 @@
   }
 }
 
+// The GPA follows the degree on its line, e.g. "Bachelor of Science, GPA: 3.9/4.0".
+#let degree-with-gpa(degree, gpa) = {
+  if gpa == "" { degree } else if degree == "" [GPA: #gpa] else [#degree, GPA: #gpa]
+}
+
 // Section components below
 #let edu(
   institution: "",
@@ -236,8 +241,7 @@
   // Makes dates on upper right like rest of components
   consistent: false,
 ) = {
-  // The GPA follows the degree on its line, e.g. "Bachelor of Science, GPA: 3.9/4.0".
-  let degree = if gpa == "" { degree } else if degree == "" [GPA: #gpa] else [#degree, GPA: #gpa]
+  let degree = degree-with-gpa(degree, gpa)
   if consistent {
     // edu-constant style (dates top-right, location bottom-right)
     generic-two-by-two(
@@ -257,18 +261,50 @@
   }
 }
 
+// A further degree at the institution of the edu above it. It continues that
+// entry's lines, so write it on the line directly below the edu (or below
+// another degree): no blank line, no bullets in between.
+#let degree(
+  degree: "",
+  dates: "",
+  gpa: "",
+) = {
+  [#linebreak()#emph(degree-with-gpa(degree, gpa)) #h(1fr) #emph(dates)]
+}
+
 #let work(
   title: "",
   dates: "",
   company: "",
   location: "",
+  // Puts the company on top, for an employer with several roles (see role)
+  company-first: false,
 ) = {
-  generic-two-by-two(
-    top-left: strong(title),
-    top-right: dates,
-    bottom-left: company,
-    bottom-right: emph(location),
-  )
+  if company-first {
+    generic-two-by-two(
+      top-left: strong(company),
+      top-right: location,
+      bottom-left: emph(title),
+      bottom-right: emph(dates),
+    )
+  } else {
+    generic-two-by-two(
+      top-left: strong(title),
+      top-right: dates,
+      bottom-left: company,
+      bottom-right: emph(location),
+    )
+  }
+}
+
+// A further role at the employer of the work above it (use company-first: true
+// there). Each role can have its own bullets.
+#let role(
+  title: "",
+  dates: "",
+) = {
+  // Always its own paragraph, so it may follow bullets or the work directly.
+  [#parbreak()#emph(title) #h(1fr) #emph(dates)]
 }
 
 #let project(

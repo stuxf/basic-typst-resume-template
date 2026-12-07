@@ -60,7 +60,9 @@ A barebones resume looks like this, which you can use to get started.
 * You can use the specific formatting functions if needed
 * The following formatting functions are listed below
 * #edu(dates: "", degree: "", gpa: "", institution: "", location: "")
-* #work(company: "", dates: "", location: "", title: "")
+* #degree(dates: "", degree: "", gpa: "") for a further degree, directly below an edu
+* #work(company: "", dates: "", location: "", title: "", company-first: false)
+* #role(dates: "", title: "") for a further role, below a company-first work
 * #project(dates: "", name: "", role: "", url: "")
 * #extracurriculars(activity: "", dates: "")
 * There are also the following generic functions that don't apply any formatting
@@ -89,6 +91,39 @@ A barebones resume looks like this, which you can use to get started.
 - more bullet points go here
 
 // ... more headers and stuff below
+```
+
+## Several Degrees or Roles at One Place
+
+Further degrees at the same institution go on extra lines below `edu`. Write each
+`degree` directly below the `edu` or the previous `degree`, with no blank line in
+between; bullets for the institution follow the last one.
+
+```typst
+#edu(
+  institution: "Example University",
+  location: "Example City",
+  degree: "Master of Science, Computer Science",
+  dates: dates-helper(start-date: "2020", end-date: "2022"),
+)
+#degree(degree: "Bachelor of Science, Computer Science", dates: dates-helper(start-date: "2017", end-date: "2020"))
+- Dean's List
+```
+
+For several roles at one employer, `company-first: true` puts the company on top,
+and each further `role` gets its own title, dates and bullets.
+
+```typst
+#work(
+  company: "Acme Corp",
+  location: "Berlin",
+  title: "Senior Engineer",
+  dates: dates-helper(start-date: "2022", end-date: "Present"),
+  company-first: true,
+)
+- Led the platform team
+#role(title: "Software Engineer", dates: dates-helper(start-date: "2019", end-date: "2022"))
+- Built the billing service
 ```
 
 ## Profile Photo Header
