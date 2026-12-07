@@ -18,6 +18,8 @@ These Taken / Not taken lists are the record of what the fork already contains. 
 
 Keep fork-specific changes additive and in upstream's style and parameter conventions, so they survive the next merge.
 
+The fork deliberately differs from upstream in a few defaults. These win over upstream in a merge: `justify: false` (upstream justifies), and a starter template that shows the profile photo. The fork also has a single, horizontal header: it dropped joelfischerr's vertical header on purpose, so don't port it back.
+
 ## Commands
 
 `just --list` shows every recipe with a one-line description. Requirements: `just`, `typst`, Tytanic (`tt`) 0.4.1, `prek`, `cargo` (prek builds the pinned typstyle with it), Python 3.11+, poppler (`pdftotext`). Things the recipe list doesn't say:
