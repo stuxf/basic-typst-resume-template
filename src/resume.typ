@@ -254,7 +254,9 @@
           #text(weight: 700, size: 1.2em, fill: rgb(accent-color))[#jobtitle] \
         ]
         #{
-          items.filter(x => x != none).map(box).join("  |  ")
+          // The space before each separator doesn't break, so a wrapped
+          // line ends with "|" instead of starting with it.
+          items.filter(x => x != none).map(box).join("\u{a0}\u{a0}|  ")
         }
       ],
     )
