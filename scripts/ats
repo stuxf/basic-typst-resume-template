@@ -21,6 +21,10 @@ Two checks run on every PDF regardless of the snapshots:
   (an ATS can't match "ﬁ" against "fi", or an icon font's glyph against anything);
 - pdffonts reports every font as embedded and with a Unicode map, without
   which text extraction garbles characters.
+And one on the template: with contact icons, it reads the same as with
+`contact-icons: false`, apart from where lines break. Icons leave gaps in the
+contact line that would split it into blocks, which the package bridges with
+an invisible "|" (see contact-icon in src/resume.typ).
 """
 
 import difflib
@@ -91,8 +95,7 @@ def main() -> None:
             if (test.parent / "ref").is_dir():
                 targets[test.parent.name] = (ROOT, test)
 
-        failures = []
-        for name, (root, source) in targets.items():
+        def compile_pdf(name: str, root: Path, source: Path) -> Path:
             pdf = temporary / f"{name}.pdf"
             result = subprocess.run(
                 [compiler, "compile", "--root", str(root), "--package-path", str(packages),
@@ -102,6 +105,30 @@ def main() -> None:
             )
             if result.returncode:
                 raise ValueError(f"compiling {name} failed:\n{result.stderr}")
+            return pdf
+
+        def words(pdf: Path) -> list[str]:
+            return subprocess.run(
+                ["pdftotext", "-enc", "UTF-8", str(pdf), "-"], check=True, capture_output=True, text=True,
+            ).stdout.split()
+
+        failures = []
+        entrypoint = targets["template"][1]
+        with_icons = entrypoint.read_text(encoding="utf-8")
+        if "contact-icons: true," not in with_icons:
+            raise ValueError("the template must set `contact-icons: true,` for the icon check")
+        plain = project / "plain.typ"
+        plain.write_text(with_icons.replace("contact-icons: true,", "contact-icons: false,"), encoding="utf-8")
+        expected_words = words(compile_pdf("template-plain", project, plain))
+        actual_words = words(compile_pdf("template", project, entrypoint))
+        if actual_words != expected_words:
+            failures.append(
+                "template: the text with contact icons differs from the text without them:\n"
+                + "\n".join(difflib.unified_diff(expected_words, actual_words, "without icons", "with icons", lineterm="", n=2))
+            )
+
+        for name, (root, source) in targets.items():
+            pdf = compile_pdf(name, root, source)
             for problem in font_problems(pdf):
                 failures.append(f"{name}: {problem}")
             for mode, options in MODES.items():
