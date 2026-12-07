@@ -157,9 +157,10 @@ and each further `role` gets its own title, dates and bullets.
 
 ## Profile Photo Header
 
-Setting `header: "vertical"` switches to a two-column header — name, job
-title and contact info on the left, with a circular profile photo on the
-right.
+`profile-image` adds a circular photo to the right of the header, as high as
+the text next to it. It works with both headers: `header: "vertical"` stacks
+name, job title and one contact item per line, as is common for European CVs;
+the default `header: "horizontal"` keeps the contact info on one line.
 
 ```typst
 #show: resume.with(
@@ -171,7 +172,6 @@ right.
 )
 ```
 
-`profile-image` defaults to `none` (no photo), and is only valid together
-with `header: "vertical"`.
+`profile-image` defaults to `none` (no photo).
 
 ![Example resume with the vertical header and a profile photo](./example-resume-photo.svg)
