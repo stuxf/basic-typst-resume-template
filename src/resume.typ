@@ -19,17 +19,14 @@
 // A profile on a site with a fixed address, e.g. base "github.com/". Takes a
 // bare username or ID ("stuxf"), or any address on the site ("github.com/stuxf",
 // with or without https:// or www.), and shows the address without the scheme.
-#let profile-item(value, base, prefix: none) = {
+#let profile-item(value, base) = {
   if value == "" { return none }
   let address = strip-scheme(value)
   let domain = lower(base.split("/").first())
   let folded = lower(address).trim("www.", at: start, repeat: false)
   let on-site = folded == domain or folded.starts-with(domain + "/")
   if not on-site { address = base + address.trim("@", at: start, repeat: false) }
-  link(
-    if on-site { web-url(value) } else { "https://" + address },
-    if prefix == none { address } else [#prefix#address],
-  )
+  link(if on-site { web-url(value) } else { "https://" + address }, address)
 }
 
 // A web address, e.g. a personal website or a profile on a self-hosted site
@@ -209,10 +206,10 @@
   ]
 
   // Personal Info Helper
-  let contact-item(value, prefix: "", link-type: "") = {
+  let contact-item(value, link-type: "") = {
     if value != "" {
       if link-type != "" {
-        link(link-type + value)[#(prefix + value)]
+        link(link-type + value, value)
       } else {
         value
       }
