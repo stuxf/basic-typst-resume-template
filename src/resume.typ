@@ -138,6 +138,8 @@
   link-color: "",
   font: "New Computer Modern",
   paper: "us-letter",
+  // A length for all sides, or a dictionary like (x: 0.6in, y: 0.5in)
+  margin: 0.5in,
   author-font-size: 20pt,
   font-size: 10pt,
   lang: "en",
@@ -170,7 +172,7 @@
 
   // Recommended to have 0.5in margin on all sides
   set page(
-    margin: 0.5in,
+    margin: margin,
     paper: paper,
   )
 
