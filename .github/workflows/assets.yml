@@ -1,0 +1,58 @@
+name: Refresh example assets
+on:
+  # Re-render only when something that changes the rendered template lands on
+  # main. Changes collect in one rolling PR, merged when convenient (at the
+  # latest before a release).
+  push:
+    branches: [ main ]
+    paths:
+      - "src/**"
+      - "template/**"
+      - "typst.toml"
+      - "scripts/assets"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: refresh-example-assets
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # scripts/assets dates the PDF by the last commit touching src/ or template/
+          fetch-depth: 0
+
+      # Same Typst as Tytanic 0.4.1 embeds, so local `just assets` gives identical bytes.
+      - name: Setup typst
+        uses: typst-community/setup-typst@v5
+        with:
+          typst-version: "0.15.1"
+
+      - name: Render assets
+        run: ./scripts/assets
+
+      - name: Open or update the asset PR
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: chore/refresh-example-assets
+          delete-branch: true
+          add-paths: |
+            thumbnail.png
+            example-resume.pdf
+            example-resume.svg
+            example-resume-photo.svg
+          commit-message: "docs: refresh rendered example assets"
+          title: "docs: refresh rendered example assets"
+          body: |
+            Re-rendered by `.github/workflows/assets.yml` (`./scripts/assets`, Typst 0.15.1) after changes to `src/`, `template/` or `typst.toml` on `main`.
+
+            This PR collects every re-render until it's merged. Merge it whenever convenient, at the latest before a release.
