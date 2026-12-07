@@ -122,6 +122,10 @@ short form and links to the full address.
 Signal and Discord show plain text by default, because their profile links can't
 be built from a username: pass the name and the link from the app as a pair.
 
+`contact-icons: true` puts an icon before each item, in the link color (or the
+accent color). The icons are images, so they add no text that an ATS would have
+to read. dblp has no icon; ORCID keeps its official icon.
+
 ## Several Degrees or Roles at One Place
 
 Further degrees at the same institution go on extra lines below `edu`. Write each
@@ -175,3 +179,13 @@ the default `header: "horizontal"` keeps the contact info on one line.
 `profile-image` defaults to `none` (no photo).
 
 ![Example resume with the vertical header and a profile photo](./example-resume-photo.svg)
+
+## License
+
+The package is released under the [Unlicense](LICENSE), except for these bundled icons:
+
+- `src/assets/icons/*.svg`: [Font Awesome Free](https://fontawesome.com) 7.3.1 icons by Fonticons, Inc.,
+  licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+  ([Font Awesome Free license](https://fontawesome.com/license/free)). Each file keeps its attribution comment.
+- `src/assets/orcid.svg`: the ORCID iD icon, provided by ORCID under
+  [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
