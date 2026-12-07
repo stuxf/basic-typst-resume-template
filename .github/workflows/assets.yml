@@ -28,7 +28,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          # scripts/assets dates the PDF by the last commit touching src/ or template/
+          # scripts/assets dates the PDF by the commit that last changed the package version
           fetch-depth: 0
 
       # Same Typst as Tytanic 0.4.1 embeds, so local `just assets` gives identical bytes.

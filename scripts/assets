@@ -8,8 +8,9 @@ Writes to the repository root:
 - example-resume-photo.svg: the same template with its commented-out photo
   header lines (jobtitle, header, profile-image) switched on.
 
-The output is reproducible. The PDF creation date is the last commit that
-touched src/ or template/, so re-rendering unchanged sources gives no git diff.
+The output is reproducible. The PDF creation date is the commit that last
+changed the package version in typst.toml, so it moves only with a release:
+re-rendering gives a git diff only when the rendered pages change.
 """
 
 import os
@@ -26,13 +27,13 @@ ROOT = Path(__file__).resolve().parent.parent
 PHOTO_LINES = re.compile(r"^(\s*)// ((?:jobtitle|header|profile-image):)", re.MULTILINE)
 
 
-def source_timestamp() -> str:
+def version_timestamp() -> str:
     stamp = subprocess.run(
-        ["git", "log", "-1", "--format=%ct", "--", "src", "template"],
+        ["git", "log", "-1", "-G^version", "--format=%ct", "--", "typst.toml"],
         cwd=ROOT, check=True, capture_output=True, text=True,
     ).stdout.strip()
     if not stamp:
-        raise ValueError("no commit touches src/ or template/ (shallow clone? use fetch-depth: 0)")
+        raise ValueError("no commit sets the version in typst.toml (shallow clone? use fetch-depth: 0)")
     return stamp
 
 
@@ -40,7 +41,7 @@ def main() -> None:
     compiler = os.environ.get("TYPST", "typst")
     manifest = tomllib.loads((ROOT / "typst.toml").read_text(encoding="utf-8"))
     package, template = manifest["package"], manifest["template"]
-    stamp = source_timestamp()
+    stamp = version_timestamp()
     subprocess.run([compiler, "--version"], check=True)
 
     with tempfile.TemporaryDirectory(prefix="typst-assets-") as temporary:
