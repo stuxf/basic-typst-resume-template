@@ -27,6 +27,7 @@ exclude = [
 	"/.claude/",
 	"/.vscode/",
 	"/skills-lock.json",
+	"/AGENTS.md",
 	"/CLAUDE.md",
 	# Changelog and git-hook tooling
 	"/cliff.toml",
