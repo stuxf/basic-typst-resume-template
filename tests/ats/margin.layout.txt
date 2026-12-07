@@ -4,5 +4,5 @@ Margin Example
 Experience
 Engineer  2024
 Example Corp  Berlin
-• A bullet long enough to show where the wider margins make the text wrap earlier than with the default
-  margin.
+• A bullet long enough to show where the wider margins make the text wrap earlier than with the
+  default margin.

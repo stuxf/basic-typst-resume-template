@@ -15,6 +15,7 @@
   github: "github.com/example",
   linkedin: "linkedin.com/in/example",
   personal-site: "example.org",
+  justify: true,
 )
 
 == Formation
@@ -30,3 +31,4 @@
 == Activités
 
 #extracurriculars(activity: "Logiciel libre", dates: "2024")
+- Contributions régulières à plusieurs projets de logiciel libre, avec des lignes assez longues pour que le texte justifié s'étire sur toute la largeur de la page.

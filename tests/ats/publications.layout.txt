@@ -1,5 +1,5 @@
 Stephen Xu
 Publications
-[1] S. Xu and J. Doe, “Making Molecules Dance with Supercomputers,” Journal of Imaginary Physics, 2024, doi: 10.1234/
-  jip.2024.001.
+[1] S. Xu and J. Doe, “Making Molecules Dance with Supercomputers,” Journal of Imaginary Physics, 2024, doi:
+  10.1234/jip.2024.001.
 [2] R. Roe and S. Xu, “Predicting Hospital Bills with Robots,” in Proceedings of the Conference on Silly Things, 2023.

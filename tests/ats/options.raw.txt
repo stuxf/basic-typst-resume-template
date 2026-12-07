@@ -11,5 +11,6 @@ Paris
 
 Activités
 Logiciel libre
-
 2024
+• Contributions régulières à plusieurs projets de logiciel libre, avec des lignes assez longues pour que le texte
+justifié s’étire sur toute la largeur de la page.

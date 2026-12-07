@@ -191,6 +191,9 @@
   lang: "en",
   // Pass `read("your-photo.jpg", encoding: none)` (or `none`).
   profile-image: none,
+  // Stretch lines to the full width. Off by default, since justified bullets
+  // get wide gaps between words.
+  justify: false,
   body,
 ) = {
   assert(
@@ -344,7 +347,7 @@
   }
 
   // Main body.
-  set par(justify: true)
+  set par(justify: justify)
 
   // Small caps for section titles
   show heading.where(level: 2): it => [

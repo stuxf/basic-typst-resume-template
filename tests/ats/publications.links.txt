@@ -1,3 +1,2 @@
 Page  Type  URL
   1  Annotation  https://doi.org/10.1234/jip.2024.001
-  1  Annotation  https://doi.org/10.1234/jip.2024.001

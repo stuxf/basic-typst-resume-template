@@ -93,6 +93,13 @@ A barebones resume looks like this, which you can use to get started.
 // ... more headers and stuff below
 ```
 
+## Page Layout
+
+The page is US Letter with 0.5 in margins. For A4, as used in most of Europe,
+set `paper: "a4"`; wider margins such as `margin: (x: 2cm, y: 1.5cm)` suit its
+narrower page. Text is left-aligned; `justify: true` stretches each line to
+the full width, which can leave wide gaps between words in short lines.
+
 ## Contact Fields
 
 Every contact field is optional and shown only when set, in the order of this table.

@@ -46,22 +46,24 @@ Silicon Suburb, CA
 Projects
 Maintainer, Hyperschedule (hyperschedule.io)
 Nov 2023 – Present
-• Maintain open-source scheduler used by 7000+ users at the Claremont Consortium with TypeScript, React and MongoDB
-‣ Manage PR reviews, bug fixes, and coordinate with college for releasing scheduling data and over $1500 of yearly funding
+• Maintain open-source scheduler used by 7000+ users at the Claremont Consortium with TypeScript, React and
+MongoDB
+‣ Manage PR reviews, bug fixes, and coordinate with college for releasing scheduling data and over $1500 of yearly
+funding
 • Ensure 99.99% uptime during peak loads of 1M daily requests during course registration through redundant servers
 
 Extracurricular Activities
 Capture The Flag Competitions
 Jan 2021 – Present
-• Founder of Les Amateurs (amateurs.team), currently ranked #4 US, #33 global on CTFTime (2023: #4 US, #42 global)
+• Founder of Les Amateurs (amateurs.team), currently ranked #4 US, #33 global on CTFTime (2023: #4 US, #42
+global)
 • Organized AmateursCTF 2023 and 2024, with 1000+ teams solving at least one challenge and $2000+ in cash prizes
 ‣ Scaled infrastructure using GCP, Digital Ocean with Kubernetes and Docker; deployed custom software on fly.io
 • Qualified for DEFCON CTF 32 and CSAW CTF 2023, two of the most prestigious cybersecurity competitions globally
+
 
 Skills and Awards
 • Programming Languages: JavaScript, Python, C/C++, HTML/CSS, Java, Bash, R, Flutter, Dart
 • Technologies: React, Astro, Svelte, Tailwind CSS, Git, UNIX, Docker, Caddy, NGINX, Google Cloud Platform
 • Awards: 1st CorCTF 2024 ($1337), 3rd PicoCTF 2023 ($1000), 1st BCACTF 2023 ($500)
-
-
 • Interests: Classical Literature, Creative Writing, Tetris
