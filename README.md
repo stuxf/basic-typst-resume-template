@@ -48,10 +48,11 @@ A barebones resume looks like this, which you can use to get started.
   margin: 0.5in,
   author-position: left,
   personal-info-position: left,
-  // Uncomment the lines below for a job title below your name and a circular
-  // profile photo to the right of the header, as is common for European CVs.
+  // A circular profile photo to the right of the header. Replace profile.jpg
+  // with your own photo, or remove this line for a resume without one.
+  profile-image: read("profile.jpg", encoding: none),
+  // Uncomment for a job title below your name.
   // jobtitle: "Software Engineer",
-  // profile-image: read("profile.jpg", encoding: none),
 )
 
 /*
@@ -195,9 +196,8 @@ the text next to it.
 )
 ```
 
-`profile-image` defaults to `none` (no photo).
-
-![Example resume with a job title and a profile photo](./example-resume-photo.svg)
+`profile-image` defaults to `none` (no photo). The starter template sets it to
+its placeholder `profile.jpg`, so replace that file with your photo, or remove the line.
 
 ## License
 

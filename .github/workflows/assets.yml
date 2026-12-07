@@ -49,7 +49,6 @@ jobs:
             thumbnail.png
             example-resume.pdf
             example-resume.svg
-            example-resume-photo.svg
           commit-message: "docs: refresh rendered example assets"
           title: "docs: refresh rendered example assets"
           body: |

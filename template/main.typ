@@ -32,10 +32,11 @@
   margin: 0.5in,
   author-position: left,
   personal-info-position: left,
-  // Uncomment the lines below for a job title below your name and a circular
-  // profile photo to the right of the header, as is common for European CVs.
+  // A circular profile photo to the right of the header. Replace profile.jpg
+  // with your own photo, or remove this line for a resume without one.
+  profile-image: read("profile.jpg", encoding: none),
+  // Uncomment for a job title below your name.
   // jobtitle: "Software Engineer",
-  // profile-image: read("profile.jpg", encoding: none),
 )
 
 /*
