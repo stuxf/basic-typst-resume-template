@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Check what an ATS reads: compare the text pdftotext extracts with snapshots.
+
+Renders the packaged starter template and every visual test (tests/<name>/
+with a ref/ folder) to PDF, extracts the text with poppler's pdftotext, once
+in reading order and once with -layout, and compares it with the committed
+snapshots in tests/ats/<name>.raw.txt and tests/ats/<name>.layout.txt.
+
+Usage: scripts/ats [--update]
+  --update  rewrite the snapshots instead of comparing them.
+
+Trailing spaces are dropped and runs of two or more spaces become two, so
+poppler versions that pad columns differently give the same snapshot, while
+the text, its order and its line breaks are compared exactly.
+"""
+
+import difflib
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import tomllib
+
+
+ROOT = Path(__file__).resolve().parent.parent
+SNAPSHOTS = ROOT / "tests" / "ats"
+MODES = {"raw": [], "layout": ["-layout"]}
+
+
+def normalize(text: str) -> str:
+    lines = [re.sub(r" {2,}", "  ", line.rstrip()) for line in text.splitlines()]
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def main() -> None:
+    update = sys.argv[1:] == ["--update"]
+    if sys.argv[1:] and not update:
+        sys.exit(__doc__)
+    compiler = os.environ.get("TYPST", "typst")
+    manifest = tomllib.loads((ROOT / "typst.toml").read_text(encoding="utf-8"))
+    package, template = manifest["package"], manifest["template"]
+    if not shutil.which("pdftotext"):
+        raise ValueError("pdftotext not found: install poppler (brew install poppler, apt install poppler-utils)")
+
+    with tempfile.TemporaryDirectory(prefix="typst-ats-") as temporary:
+        temporary = Path(temporary)
+        packages = temporary / "packages"
+        subprocess.run([str(ROOT / "scripts/package"), str(packages / "preview")], check=True, stdout=subprocess.DEVNULL)
+        project = temporary / "template"
+        shutil.copytree(packages / "preview" / package["name"] / package["version"] / template["path"], project)
+
+        # name -> (root, entrypoint)
+        targets = {"template": (project, project / template["entrypoint"])}
+        for test in sorted((ROOT / "tests").glob("*/test.typ")):
+            if (test.parent / "ref").is_dir():
+                targets[test.parent.name] = (ROOT, test)
+
+        failures = []
+        for name, (root, source) in targets.items():
+            pdf = temporary / f"{name}.pdf"
+            result = subprocess.run(
+                [compiler, "compile", "--root", str(root), "--package-path", str(packages),
+                 "--package-cache-path", str(temporary / "cache"), "--ignore-system-fonts",
+                 "--diagnostic-format", "short", str(source), str(pdf)],
+                capture_output=True, text=True,
+            )
+            if result.returncode:
+                raise ValueError(f"compiling {name} failed:\n{result.stderr}")
+            for mode, options in MODES.items():
+                extracted = subprocess.run(
+                    ["pdftotext", "-enc", "UTF-8", *options, str(pdf), "-"],
+                    check=True, capture_output=True, text=True,
+                ).stdout
+                actual = normalize(extracted)
+                snapshot = SNAPSHOTS / f"{name}.{mode}.txt"
+                if update:
+                    snapshot.parent.mkdir(exist_ok=True)
+                    snapshot.write_text(actual, encoding="utf-8")
+                    continue
+                expected = snapshot.read_text(encoding="utf-8") if snapshot.exists() else ""
+                if actual != expected:
+                    failures.append(snapshot.relative_to(ROOT))
+                    sys.stdout.writelines(difflib.unified_diff(
+                        expected.splitlines(keepends=True), actual.splitlines(keepends=True),
+                        str(snapshot.relative_to(ROOT)), "pdftotext output",
+                    ))
+
+        if update:
+            stale = {path for path in SNAPSHOTS.glob("*.txt")} - {
+                SNAPSHOTS / f"{name}.{mode}.txt" for name in targets for mode in MODES
+            }
+            for path in stale:
+                path.unlink()
+            print(f"Updated {len(targets) * len(MODES)} ATS snapshots in {SNAPSHOTS.relative_to(ROOT)}")
+        elif failures:
+            sys.exit(f"ATS text differs from {len(failures)} snapshot(s). If the change is intended, run `just ats-update`.")
+        else:
+            print(f"ATS text matches all {len(targets) * len(MODES)} snapshots")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
+        sys.exit(f"ATS check failed: {error}")

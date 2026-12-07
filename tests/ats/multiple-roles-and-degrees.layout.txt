@@ -1,0 +1,23 @@
+Grouped Entries Example
+Education
+Example University  Example City
+Master of Science, Computer Science, GPA: 3.9/4.0  2020 – 2022
+Bachelor of Science, Computer Science  2017 – 2020
+Exchange semester  2019
+• Dean’s List
+Example College  Other City
+Associate Degree  2017
+
+Work Experience
+Acme Corp  Berlin
+Senior Engineer  2022 – Present
+• Led the platform team
+Software Engineer  2019 – 2022
+• Built the billing service
+Intern  2018
+No Bullets GmbH  Hamburg
+Consultant  2016
+Working Student  2015
+Engineer  2016 – 2018
+Single Role Inc  Munich
+• A single-role job keeps the default layout
