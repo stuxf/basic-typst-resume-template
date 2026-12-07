@@ -104,6 +104,19 @@
   }
 }
 
+// The icon of a contact field, in a fixed-width slot so stacked items line up.
+// The icons in assets/icons/ are Font Awesome Free (CC BY 4.0), drawn in the
+// given color; ORCID keeps its official icon; none leaves the slot empty.
+#let contact-icon(name, color) = {
+  let icon = if name == "orcid" {
+    image("assets/orcid.svg", height: 0.8em, alt: "ORCID iD")
+  } else if name != none {
+    let svg = read("assets/icons/" + name + ".svg").replace("currentColor", color.to-hex())
+    image(bytes(svg), format: "svg", height: 0.8em, alt: name)
+  }
+  box(width: 1.25em, align(center, box(baseline: 0.1em, icon)))
+}
+
 #let resume(
   author: "",
   jobtitle: "",
@@ -136,6 +149,8 @@
   accent-color: "#000000",
   // "" keeps links in accent-color.
   link-color: "",
+  // Puts an icon before each contact item (Font Awesome Free, see the README)
+  contact-icons: false,
   font: "New Computer Modern",
   paper: "us-letter",
   // A length for all sides, or a dictionary like (x: 0.6in, y: 0.5in)
@@ -214,34 +229,51 @@
     }
   }
 
+  // Each contact item with the name of its icon.
   let items = (
-    contact-item(pronouns),
-    contact-item(phone, link-type: "tel:"),
-    contact-item(location),
-    contact-item(nationality),
-    contact-item(email, link-type: "mailto:"),
-    profile-item(github, "github.com/"),
-    profile-item(gitlab, "gitlab.com/"),
-    profile-item(codeberg, "codeberg.org/"),
-    self-hosted-item(forgejo),
-    self-hosted-item(gitea),
-    profile-item(linkedin, "linkedin.com/in/"),
-    mastodon-item(mastodon),
-    bluesky-item(bluesky),
-    matrix-item(matrix),
-    messenger-item("Signal", signal),
-    threema-item(threema),
-    messenger-item("Discord", discord),
-    contact-item(personal-site, link-type: "https://"),
-    google-scholar-item(google-scholar),
-    profile-item(researchgate, "researchgate.net/profile/"),
-    profile-item(dblp, "dblp.org/pid/"),
-    profile-item(
-      orcid,
-      "orcid.org/",
-      prefix: box(baseline: -0.08em, image("assets/orcid.svg", height: 1em, alt: "ORCID iD")),
+    ("pronouns", contact-item(pronouns)),
+    ("phone", contact-item(phone, link-type: "tel:")),
+    ("location", contact-item(location)),
+    ("nationality", contact-item(nationality)),
+    ("email", contact-item(email, link-type: "mailto:")),
+    ("github", profile-item(github, "github.com/")),
+    ("gitlab", profile-item(gitlab, "gitlab.com/")),
+    ("codeberg", profile-item(codeberg, "codeberg.org/")),
+    ("forgejo", self-hosted-item(forgejo)),
+    ("gitea", self-hosted-item(gitea)),
+    ("linkedin", profile-item(linkedin, "linkedin.com/in/")),
+    ("mastodon", mastodon-item(mastodon)),
+    ("bluesky", bluesky-item(bluesky)),
+    ("matrix", matrix-item(matrix)),
+    ("signal", messenger-item("Signal", signal)),
+    ("threema", threema-item(threema)),
+    ("discord", messenger-item("Discord", discord)),
+    ("personal-site", contact-item(personal-site, link-type: "https://")),
+    ("google-scholar", google-scholar-item(google-scholar)),
+    ("researchgate", profile-item(researchgate, "researchgate.net/profile/")),
+    (none, profile-item(dblp, "dblp.org/pid/")),
+    (
+      "orcid",
+      profile-item(
+        orcid,
+        "orcid.org/",
+        // With contact-icons, the ORCID icon sits in the icon slot instead.
+        prefix: if not contact-icons {
+          box(baseline: -0.08em, image("assets/orcid.svg", height: 1em, alt: "ORCID iD"))
+        },
+      ),
     ),
   )
+    .filter(((name, item)) => item != none)
+    .map(((name, item)) => {
+      // Without an icon, the vertical header keeps an empty slot so the items
+      // stay aligned; the horizontal one needs none.
+      if not contact-icons or (name == none and header == "horizontal") {
+        item
+      } else {
+        [#contact-icon(name, rgb(if link-color == "" { accent-color } else { link-color }))#item]
+      }
+    })
 
   let author-block = if header == "horizontal" {
     // Level 1 Heading
