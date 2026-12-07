@@ -22,7 +22,8 @@
   personal-site: "",
   orcid: "",
   accent-color: "#000000",
-  link-color: "#26428b",
+  // "" keeps links in accent-color.
+  link-color: "",
   font: "New Computer Modern",
   paper: "us-letter",
   author-font-size: 20pt,
@@ -74,7 +75,7 @@
   )
 
   show link: set text(
-    fill: rgb(link-color),
+    fill: rgb(if link-color == "" { accent-color } else { link-color }),
   )
 
   // Name will be aligned left, bold and big
