@@ -22,6 +22,7 @@
   linkedin: linkedin,
   phone: phone,
   personal-site: personal-site,
+  // More contact fields (gitlab, mastodon, orcid, …) are listed in the package README.
   accent-color: "#26428b",
   link-color: "#26428b",
   font: "New Computer Modern",
