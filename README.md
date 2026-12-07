@@ -191,8 +191,9 @@ only cited ones, and a show rule puts your own name in bold:
 
 ## Profile Photo Header
 
-`profile-image` adds a circular photo to the right of the header, as high as
-the text next to it.
+`profile-image` adds a circular photo to the right of the header. It is as
+high as the text next to it, and at least 3 cm; `profile-image-size: 4cm` sets
+the diameter instead. Text lower than the photo is centered beside it.
 
 ```typst
 #show: resume.with(

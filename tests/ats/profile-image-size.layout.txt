@@ -1,0 +1,10 @@
+Photo Size Example
+  Berlin | someone@example.org
+
+
+
+
+Experience
+Engineer  2024
+Example Corp  Berlin
+• A bullet below the header.

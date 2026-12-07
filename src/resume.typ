@@ -191,6 +191,9 @@
   lang: "en",
   // Pass `read("your-photo.jpg", encoding: none)` (or `none`).
   profile-image: none,
+  // The photo's diameter. `auto` makes it as high as the header text, and at
+  // least 3cm.
+  profile-image-size: auto,
   // Stretch lines to the full width. Off by default, since justified bullets
   // get wide gaps between words.
   justify: false,
@@ -199,6 +202,10 @@
   assert(
     profile-image == none or type(profile-image) == bytes,
     message: "profile-image must be bytes, e.g. read(\"your-photo.jpg\", encoding: none)",
+  )
+  assert(
+    profile-image-size == auto or type(profile-image-size) == length,
+    message: "profile-image-size must be auto or a length like 3.5cm, got: " + repr(profile-image-size),
   )
 
   // Sets document metadata
@@ -318,19 +325,24 @@
   }
 
   // An optional profile photo to the right of the header, as high as the text
-  // next to it.
+  // next to it but at least 3cm, or of the size given. Text lower than the
+  // photo is centered beside it.
   if profile-image != none {
     layout(size => {
       let gutter = 25pt
-      // The text column narrows by the photo's width, which can wrap the text
-      // and make it higher, so settle the size in a few passes.
-      let photo-size = measure(author-block, width: size.width - gutter).height
-      for _ in range(3) {
-        photo-size = measure(author-block, width: size.width - gutter - photo-size).height
+      let photo-size = profile-image-size
+      if photo-size == auto {
+        // The text column narrows by the photo's width, which can wrap the
+        // text and make it higher, so settle the size in a few passes.
+        photo-size = 3cm
+        for _ in range(3) {
+          photo-size = calc.max(3cm, measure(author-block, width: size.width - gutter - photo-size).height)
+        }
       }
       grid(
         columns: (1fr, photo-size),
         column-gutter: gutter,
+        align: horizon,
         author-block,
         box(
           width: photo-size,

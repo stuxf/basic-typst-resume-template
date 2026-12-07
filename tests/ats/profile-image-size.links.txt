@@ -1,0 +1,2 @@
+Page  Type  URL
+  1  Annotation  mailto:someone@example.org
