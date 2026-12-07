@@ -39,6 +39,14 @@ update-skill name:
   npx -y skills add ./skills --skill "{{name}}" -y
   npx -y skills install -y
 
+# compare the text pdftotext extracts (what an ATS reads) with the snapshots in tests/ats/
+ats:
+  ./scripts/ats
+
+# rewrite the ATS text snapshots after reviewing an intended text change
+ats-update:
+  ./scripts/ats --update
+
 # render thumbnail.png and the example-resume PDF/SVGs from the packaged template
 assets:
   ./scripts/assets
@@ -71,5 +79,5 @@ uninstall: (remove "@local")
 # uninstalls the library from the "@preview" prefix (for pre-release testing)
 uninstall-preview: (remove "@preview")
 
-# run visual regression and packaged template compatibility checks
-ci: test check
+# run visual regression, ATS text and packaged template compatibility checks
+ci: test ats check
