@@ -19,8 +19,7 @@ exclude = [
 	"/Justfile",
 	"/out/",
 	"/dist/",
-	"/example-resume.pdf",
-	"/example-resume.png",
+	"/example-resume*",
 	# Local AI-agent and editor tooling (the skill folders contain symlinks,
 	# which scripts/package refuses to copy).
 	"/.agents/",
